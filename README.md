@@ -3,6 +3,10 @@
 Site estático do MARÉ ALTA (Imbituba/SC), sem dependências externas e sem build.
 Tudo o que é editável está em **`js/config.js`**.
 
+Publicado (GitHub Pages): https://lbfermino147-sys.github.io/mare-alta-game/ — o
+conteúdo desta pasta é a raiz do repositório `lbfermino147-sys/mare-alta-game`
+(branch `main`).
+
 A ideia da página é **demo primeiro**: quem chega joga a demo grátis no
 navegador antes de qualquer coisa, e só depois vê, sem pressão, as formas
 opcionais de apoiar (Pix, PayPal em dólar, Catarse, Apoia.se, itch.io e divulgação).
