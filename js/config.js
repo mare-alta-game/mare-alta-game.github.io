@@ -88,7 +88,7 @@ window.MARE_CONFIG = {
         "Cópia digital da versão completa no itch.io",
         "Nome nos créditos de apoiadores"
       ],
-      prazo: "Cópia digital · previsão de até 12 meses após a campanha"
+      prazo: "Cópia digital · enviada pelo itch.io após o lançamento"
     },
     {
       id: "lenda",
@@ -176,7 +176,7 @@ window.MARE_CONFIG = {
           "Digital copy of the full version on itch.io",
           "Name in the supporters credits"
         ],
-        prazo: "Digital copy · estimated delivery within 12 months after the campaign"
+        prazo: "Digital copy · sent via itch.io after release"
       },
       {
         id: "lenda",

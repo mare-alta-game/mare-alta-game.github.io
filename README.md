@@ -79,7 +79,7 @@ Regras de preenchimento:
   `links.email`, abre o aplicativo de e-mail com assunto e corpo prontos. Sem
   nenhum dos dois, explica que o cadastro entra no ar em breve.
 - **Datas/valores**: a meta de R$ 12.000 é uma referência de planejamento, e
-  os orçamentos e prazos das recompensas são uma proposta inicial; ajuste os
+  os orçamentos e as recompensas são uma proposta inicial; ajuste os
   números e mantenha a soma de `custos[].pct` em 100% e `custos[].valor`
   igual a `meta`.
 
