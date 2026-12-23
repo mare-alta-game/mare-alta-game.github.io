@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071a22">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="description" id="metaDesc" content="Demo jogável de MARÉ ALTA, jogo de ação em mundo aberto inspirado em Imbituba (SC).">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<title>MARÉ ALTA — demo jogável</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    background: #071a22;
+    color: #f2fbfb;
+    font: 600 14px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    overflow: hidden;
+  }
+  .bar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    height: 42px;
+    padding: 0 12px;
+    background: #0b1d26;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+  }
+  .bar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #f2fbfb;
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .22);
+    white-space: nowrap;
+  }
+  .bar a:hover, .bar a:focus-visible { border-color: #ffd23f; color: #ffd23f; outline: none; }
+  .bar strong { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #a9c6cc; }
+  .bar .open { border-color: transparent; color: #a9c6cc; padding-inline: 8px; }
+  .bar .open:hover, .bar .open:focus-visible { color: #ffd23f; }
+  .stage { position: relative; flex: 1 1 auto; min-height: 0; background: #000; }
+  .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+
+  /* tela inicial: o jogo só é baixado quando a pessoa pede */
+  .start {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(13, 42, 54, .96), #071a22 72%),
+      #071a22;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .start[hidden] { display: none; }
+  .start-card { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 34rem; }
+  .start-kicker { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #7fb2bd; }
+  .start-title { margin: 0; font: 900 clamp(34px, 9vw, 58px)/.95 system-ui, sans-serif; letter-spacing: -.02em; }
+  .start-title em { font-style: normal; color: #ffd23f; }
+  .start-copy { margin: 0; font-weight: 500; color: #cfe4e8; font-size: 14px; line-height: 1.5; }
+  .start-play {
+    margin-top: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 30px;
+    border: 0;
+    border-radius: 999px;
+    background: #ffd23f;
+    color: #0a1b22;
+    font: 800 17px/1 system-ui, sans-serif;
+    letter-spacing: .02em;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(255, 210, 63, .22);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .start-play:hover, .start-play:focus-visible { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(255, 210, 63, .3); outline: 2px solid #fff; outline-offset: 3px; }
+  .start-play:active { transform: translateY(0); }
+  .start-meta { font-size: 12px; font-weight: 500; color: #8fb0b8; line-height: 1.6; }
+  .start-meta a { color: #cfe4e8; }
+
+  .loader {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    background: radial-gradient(ellipse at 50% 40%, #0d2a36, #071a22 70%);
+    text-align: center;
+    text-wrap: balance;
+  }
+  .loader[hidden] { display: none; }
+  .loader-spin {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 3px solid rgba(169, 198, 204, .25);
+    border-top-color: #ffd23f;
+    animation: girar .9s linear infinite;
+  }
+  .loader-title { font-size: 16px; font-weight: 700; }
+  .loader-hint { max-width: 36ch; color: #a9c6cc; font-size: 13px; font-weight: 500; }
+  .loader-alt { display: none; font-size: 12px; font-weight: 600; color: #cfe4e8; }
+  .loader-alt.show { display: block; }
+  .loader-alt a { color: #ffd23f; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .loader-spin { animation-duration: 2.4s; }
+  }
+  @media (max-width: 520px) { .bar strong { display: none; } }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <a href="../index.html" id="backLink" aria-label="Voltar ao site do MARÉ ALTA">← <span id="backText">Voltar ao site</span></a>
+    <strong>MARÉ ALTA · demo</strong>
+    <a class="open" id="openTab" href="jogo.html?v=20261221d" target="_blank" rel="noopener noreferrer">Abrir em nova aba</a>
+  </div>
+  <main class="stage">
+    <div class="start" id="start">
+      <div class="start-card">
+        <span class="start-kicker" id="startKicker">Demo jogável · grátis</span>
+        <h1 class="start-title">MARÉ <em>ALTA</em></h1>
+        <p class="start-copy" id="startCopy">Mundo aberto em Imbituba. Ande, dirija e voe pela cidade — a demo é o jogo de verdade, sem corte.</p>
+        <button class="start-play" id="playBtn" type="button"><span aria-hidden="true">▶</span> <span id="playText">Jogar demo</span></button>
+        <p class="start-meta" id="startMeta">A demo tem uns 26 MB: baixa uma vez e fica no cache do navegador.<br>Teclado + mouse ou toque. No celular, deite a tela.</p>
+      </div>
+    </div>
+    <div class="loader" id="loader" role="status" aria-live="polite" hidden>
+      <span class="loader-spin" aria-hidden="true"></span>
+      <span class="loader-title" id="loaderTitle">Carregando a demo…</span>
+      <span class="loader-hint" id="loaderHint">Preparando o mundo.</span>
+      <span class="loader-alt" id="loaderAlt">Demorou mais que o normal? <a id="altLink" href="jogo.html?v=20261221d" target="_blank" rel="noopener noreferrer">Abrir em nova aba</a>.</span>
+    </div>
+  </main>
+  <script>
+  (function () {
+    var SRC = 'jogo.html?v=20261221d';
+    var q = null;
+    try { q = new URLSearchParams(window.location.search); } catch (e) {}
+    var en = !!(q && /^en(?:[-_]|$)/i.test(q.get('lang') || ''));
+    var auto = !!(q && /^(1|on|true|yes)$/i.test(q.get('auto') || ''));
+    var T = en ? {
+      lang: 'en',
+      title: 'MARÉ ALTA — playable demo',
+      desc: 'Playable demo of MARÉ ALTA, an open-world action game inspired by Imbituba, Brazil.',
+      back: 'Back to site', backAria: 'Back to the MARÉ ALTA site',
+      openTab: 'Open in new tab',
+      kicker: 'Playable demo · free',
+      copy: 'An open world in Imbituba. Walk, drive and fly around the city — the demo is the real game, uncut.',
+      play: 'Play demo',
+      meta: 'The demo is about 26 MB: it downloads once and stays in the browser cache.<br>Keyboard + mouse or touch. On a phone, turn it sideways.',
+      loading: 'Loading the demo…', hint: 'Preparing the world.',
+      slow: 'Taking longer than usual?', alt: 'Open in new tab',
+      wait: 'Still loading — on slower machines this can take up to a minute.',
+      iframeTitle: 'Playable MARÉ ALTA demo'
+    } : {
+      lang: 'pt-BR',
+      title: 'MARÉ ALTA — demo jogável',
+      desc: 'Demo jogável de MARÉ ALTA, jogo de ação em mundo aberto inspirado em Imbituba (SC).',
+      back: 'Voltar ao site', backAria: 'Voltar ao site do MARÉ ALTA',
+      openTab: 'Abrir em nova aba',
+      kicker: 'Demo jogável · grátis',
+      copy: 'Mundo aberto em Imbituba. Ande, dirija e voe pela cidade — a demo é o jogo de verdade, sem corte.',
+      play: 'Jogar demo',
+      meta: 'A demo tem uns 26 MB: baixa uma vez e fica no cache do navegador.<br>Teclado + mouse ou toque. No celular, deite a tela.',
+      loading: 'Carregando a demo…', hint: 'Preparando o mundo.',
+      slow: 'Demorou mais que o normal?', alt: 'Abrir em nova aba',
+      wait: 'Ainda carregando — em máquinas mais simples isso pode levar até um minuto.',
+      iframeTitle: 'Demo jogável de MARÉ ALTA'
+    };
+
+    function $(id) { return document.getElementById(id); }
+    function set(id, text) { var el = $(id); if (el) el.textContent = text; }
+
+    if (en) {
+      document.documentElement.lang = 'en';
+      document.title = T.title;
+      var desc = $('metaDesc'); if (desc) desc.content = T.desc;
+      var back = $('backLink');
+      if (back) { back.href = '../en/index.html#demo'; back.setAttribute('aria-label', T.backAria); }
+      set('backText', T.back);
+      set('openTab', T.openTab);
+      set('startKicker', T.kicker);
+      set('startCopy', T.copy);
+      set('playText', T.play);
+      $('startMeta').innerHTML = T.meta;
+      set('loaderTitle', T.loading);
+      set('loaderHint', T.hint);
+      set('loaderAlt', '');
+      $('loaderAlt').innerHTML = T.slow + ' <a id="altLink" href="' + SRC + '" target="_blank" rel="noopener noreferrer">' + T.alt + '</a>.';
+    }
+
+    var start = $('start'), loader = $('loader'), stage = document.querySelector('.stage');
+    var game = null, t0 = 0, poll = 0, tick = 0, slowT = 0;
+
+    function showHint(extra) {
+      set('loaderHint', extra ? T.wait + ' ' + extra : T.hint);
+    }
+
+    /* espelha o progresso real do jogo (mesma origem): "Montando a cidade… 42%" */
+    function readGameProgress() {
+      if (!game) return '';
+      var d = null;
+      try { d = game.contentDocument; } catch (e) { return ''; }
+      if (!d) return '';
+      var pct = d.getElementById('lpct'), msg = d.getElementById('lmsg');
+      var p = pct ? (pct.textContent || '').trim() : '';
+      var m = msg ? (msg.textContent || '').trim() : '';
+      if (!p || p === '0%') return m && m !== 'Carregando…' ? m : '';
+      return (m && m !== 'Carregando…' ? m + ' · ' : '') + p;
+    }
+
+    function begin() {
+      if (game) return;
+      start.hidden = true;
+      loader.hidden = false;
+      showHint('');
+      t0 = Date.now();
+      game = document.createElement('iframe');
+      game.id = 'game';
+      game.title = T.iframeTitle;
+      game.setAttribute('allow', 'fullscreen; autoplay; gamepad');
+      game.addEventListener('load', function () {
+        /* deixa o jogo desenhar o primeiro quadro antes de sair da frente */
+        setTimeout(function () { loader.hidden = true; stopTimers(); }, 420);
+      });
+      stage.appendChild(game);
+      game.src = SRC;
+
+      poll = setInterval(function () {
+        var p = readGameProgress();
+        if (p) showHint(p);
+      }, 350);
+
+      tick = setInterval(function () {
+        var s = Math.round((Date.now() - t0) / 1000);
+        if (s >= 12 && !loader.hidden) set('loaderTitle', T.loading + ' ' + s + ' s');
+        if (s >= 22) { $('loaderAlt').classList.add('show'); if (s >= 30) showHint(''); }
+      }, 1000);
+
+      slowT = setTimeout(function () { $('loaderAlt').classList.add('show'); }, 22000);
+    }
+
+    function stopTimers() {
+      if (poll) clearInterval(poll), poll = 0;
+      if (tick) clearInterval(tick), tick = 0;
+      if (slowT) clearTimeout(slowT), slowT = 0;
+    }
+
+    $('playBtn').addEventListener('click', begin);
+    /* link direto ?auto=1 (ou #jogar) começa sem clique */
+    if (auto || location.hash === '#jogar' || location.hash === '#play') begin();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071a22">
+<title>MARÉ ALTA · Imbituba — jogue a demo grátis no navegador</title>
+<meta name="description" content="MARÉ ALTA é um jogo de ação em mundo aberto inspirado em Imbituba (SC), feito em WebGL2 para rodar direto no navegador e no celular. Jogue a demo grátis, sem instalar e sem conta; se quiser ajudar o projeto, há formas opcionais de apoio.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="MARÉ ALTA · Imbituba — jogue a demo no navegador">
+<meta property="og:description" content="Ação sem sangue em um mundo aberto inspirado em Imbituba (SC). Jogue a demo grátis no navegador — sem instalar e sem criar conta.">
+<!-- Troque a URL abaixo pela URL final do site depois de publicar -->
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=20261221c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="alternate" hreflang="pt-BR" href="index.html">
+<link rel="alternate" hreflang="en" href="en/index.html">
+<link rel="alternate" hreflang="x-default" href="index.html">
+</head>
+<body>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ===== Ícones (sprite inline, sem dependências) ===== -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></g></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-world" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></g></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v4h-3M6 17H3v-4"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/><path d="M9.3 16.5h5.4"/></g></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-device" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g></symbol>
+    <symbol id="i-pix" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5.5" y="5.5" width="13" height="13" rx="3" transform="rotate(45 12 12)"/><path d="M12 8.5v7M8.5 12h7" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 1h12l-2.5 4L17 13H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10v4M6 12h4M15.5 11.5h.01M17.5 13.5h.01"/></g></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="M8.2 10.8l6.6-3.6M8.2 13.2l6.6 3.6"/></g></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></g></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 1.5 5 4.8 5 9l-2.5 2.5h-5L7 12c0-4.2 2-7.5 5-9z"/><circle cx="12" cy="10" r="1.5"/><path d="M9.5 15 7 19.5l3-1M14.5 15l2.5 4.5-3-1M12 18.5V21.5"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5z" fill="currentColor"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.4 6.2L21 12l-6.6 2.8L12 21l-2.4-6.2L3 12l6.6-2.8L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7 12 13l8.5-6"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 19.2L4 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ===== Cabeçalho ===== -->
+<header class="site-header" id="topo">
+  <div class="wrap header-inner">
+    <a class="brand" href="#inicio" aria-label="MARÉ ALTA — voltar ao início">MARÉ <b>ALTA</b><small>IMBITUBA</small></a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Navegação principal">
+      <a href="#demo">Demo</a>
+      <a href="#jogo">O jogo</a>
+      <a href="#apoio">Apoio</a>
+      <a href="#transparencia">Transparência</a>
+      <a href="#faq">Dúvidas</a>
+      <a class="lang-switch" href="en/index.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="btn btn-sun" href="demo/index.html" data-link="demo" data-label-ready="Jogar demo" data-label-soon="Demo em breve">Jogar demo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="inicio" aria-labelledby="heroTitle">
+    <picture class="hero-bg" aria-hidden="true">
+      <source type="image/webp" srcset="assets/beach.webp">
+      <img src="assets/beach.jpg" alt="">
+    </picture>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Demo jogável no navegador</p>
+        <h1 class="hero-title" id="heroTitle">Maré <span>Alta</span></h1>
+        <p class="hero-loc">Imbituba · Santa Catarina</p>
+        <p class="hero-pitch">Um jogo de <strong>ação em mundo aberto</strong> inspirado em Imbituba, feito para rodar direto no <strong>navegador e no celular</strong>. A demo é gratuita: jogue primeiro e, só se quiser, veja como apoiar o projeto.</p>
+        <div class="hero-actions">
+          <a class="btn btn-sun btn-lg" href="demo/index.html" data-link="demo" data-label-ready="Jogar demo agora" data-label-soon="Demo em breve"><svg width="18" height="18" aria-hidden="true"><use href="#i-play"/></svg> Jogar demo agora</a>
+          <a class="btn btn-outline" href="#apoio">Formas de apoiar</a>
+        </div>
+        <div class="hero-tags" aria-label="Destaques">
+          <span class="tag">Grátis no navegador</span>
+          <span class="tag">Sem instalar</span>
+          <span class="tag">Funciona offline</span>
+          <span class="tag">Ação sem sangue</span>
+          <span class="tag">Feito no Brasil</span>
+        </div>
+      </div>
+
+      <aside class="progress-card" aria-label="Apoiadores até agora">
+        <div class="progress-top">
+          <span class="progress-raised" id="supporters">0</span>
+          <span class="progress-pct" id="percent">0%</span>
+        </div>
+        <p class="progress-of"><strong id="supportersLabel">apoiadores</strong> até agora · meta de referência <strong id="goal">R$ 12.000</strong></p>
+        <div class="progress-track" id="campaignProgress" role="progressbar" aria-label="Progresso do apoio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="progress-fill" id="progressFill"></span>
+        </div>
+        <div class="progress-meta">
+          <span id="campaignStatus">Ainda sem apoios</span>
+        </div>
+        <p class="progress-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>
+          <span>Apoio opcional, sem prazo e sem pressão: o jogo segue no ritmo que der. Pix, Catarse e Apoia.se somam para o mesmo planejamento.</span>
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== Demo ===== -->
+  <section class="demo-band" id="demo" aria-labelledby="demoTitle">
+    <div class="wrap demo-band-inner reveal">
+      <div class="demo-copy">
+        <p class="kicker">Experimente primeiro</p>
+        <h2 class="demo-title" id="demoTitle">Jogue a demo agora, sem instalar</h2>
+        <p class="demo-text">Esta é a versão atual em desenvolvimento, rodando direto no navegador — sem conta, sem download. Funciona melhor no computador com teclado e mouse; no celular, use o direcional e os botões na tela.</p>
+        <ul class="demo-controls" aria-label="Controles principais">
+          <li><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> ou setas para andar e dirigir</li>
+          <li><span class="keys"><kbd>Mouse</kbd></span> para olhar e interagir</li>
+          <li><span class="keys"><kbd>Toque</kbd></span> direcional e botões na tela</li>
+        </ul>
+      </div>
+      <div class="demo-cta">
+        <a class="btn btn-sun btn-lg btn-block" href="demo/index.html" data-link="demo" data-label-ready="Jogar demo agora" data-label-soon="Demo em breve"><svg width="20" height="20" aria-hidden="true"><use href="#i-play"/></svg> Jogar demo agora</a>
+        <p class="demo-meta">Build em desenvolvimento · abre aqui mesmo</p>
+        <p class="demo-note">Encontrou um bug ou travou? Conte para o projeto pelo e-mail de contato no rodapé — isso ajuda a priorizar as correções.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== O jogo ===== -->
+  <section class="section" id="jogo" aria-labelledby="jogoTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">O jogo</p>
+        <h2 class="section-title" id="jogoTitle">Uma cidade inteira no navegador</h2>
+        <p class="section-lead">MARÉ ALTA é um jogo de ação em mundo aberto que recria uma versão estilizada de Imbituba: praias, centro, morros, mar e muita coisa para fazer. Sem download, sem instalador, sem placas de vídeo caras.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature reveal">
+          <span class="feature-icon"><svg aria-hidden="true"><use href="#i-world"/></svg></span>
+          <h3>Mundo aberto inspirado em Imbituba</h3>
+          <p>Praias, orla, centro, igreja, morros e estradas construídos a partir de dados geográficos reais da região, com dia, tarde e noite.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="feature-icon"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
+          <h3>Ação sem sangue</h3>
+          <p>Missões, história, bicos e desafios em um jogo de aventura urbana. Pessoas, empresas e lugares são fictícios — nada de violência gráfica.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="feature-icon"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
+          <h3>Veículos e esportes radicais</h3>
+          <p>Carros, moto, bike, skate, patins, prancha, jet ski e até helicóptero. Modos de corrida de rua, sobrevivência e esportes radicais.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="feature-icon"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>
+          <h3>Celular, missões e HUD editável</h3>
+          <p>Um celular dentro do jogo para missões, contatos e mapas. HUD com minimapa e editor de posição para jogar do jeito que preferir.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="feature-icon"><svg aria-hidden="true"><use href="#i-device"/></svg></span>
+          <h3>Navegador e celular primeiro</h3>
+          <p>Controles de toque e teclado, governador de qualidade que se adapta ao aparelho e carregamento em etapas para abrir rápido.</p>
+        </article>
+        <article class="feature reveal">
+          <span class="feature-icon"><svg aria-hidden="true"><use href="#i-zap"/></svg></span>
+          <h3>Leve e independente</h3>
+          <p>Motor próprio em WebGL2 e WebAudio, em um único arquivo que funciona offline, sem bibliotecas externas e sem anúncios.</p>
+        </article>
+      </div>
+
+      <p class="fineprint reveal"><strong>Compromisso com a verdade:</strong> o mundo é uma aproximação inspirada em Imbituba, não um mapa exato. As imagens desta página são capturas reais do build atual em desenvolvimento — o jogo é um projeto independente e evolui em etapas.</p>
+    </div>
+  </section>
+
+  <!-- ===== Galeria ===== -->
+  <section class="section section--alt" id="galeria" aria-labelledby="galeriaTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Capturas reais</p>
+        <h2 class="section-title" id="galeriaTitle">Direto da versão atual</h2>
+        <p class="section-lead">Sem montagem: estas são telas do build em desenvolvimento. Toque em uma imagem para ampliar.</p>
+      </div>
+
+      <div class="gallery">
+        <button type="button" class="shot reveal" data-lightbox="assets/beach.webp" data-alt="Litoral de MARÉ ALTA ao pôr do sol, com o mar e a praia" data-caption="Litoral ao pôr do sol — vista livre do mundo">
+          <picture>
+            <source type="image/webp" srcset="assets/beach.webp">
+            <img src="assets/beach.jpg" alt="Litoral de MARÉ ALTA ao pôr do sol, com o mar e a praia" loading="lazy" width="1200" height="789">
+          </picture>
+          <span class="shot-cap"><span>Litoral ao pôr do sol</span><svg aria-hidden="true"><use href="#i-camera"/></svg></span>
+        </button>
+        <button type="button" class="shot reveal" data-lightbox="assets/cidade.webp" data-alt="Rua do centro com carro esportivo, igreja e prédios coloridos" data-caption="Centro da cidade — carro importado e arquitetura local">
+          <picture>
+            <source type="image/webp" srcset="assets/cidade.webp">
+            <img src="assets/cidade.jpg" alt="Rua do centro com carro esportivo, igreja e prédios coloridos" loading="lazy" width="1200" height="789">
+          </picture>
+          <span class="shot-cap"><span>Centro da cidade</span><svg aria-hidden="true"><use href="#i-camera"/></svg></span>
+        </button>
+        <button type="button" class="shot reveal" data-lightbox="assets/moto.webp" data-alt="Piloto em uma moto acelerando perto da praia" data-caption="Estrada da praia — modo moto em movimento">
+          <picture>
+            <source type="image/webp" srcset="assets/moto.webp">
+            <img src="assets/moto.jpg" alt="Piloto em uma moto acelerando perto da praia" loading="lazy" width="1200" height="657">
+          </picture>
+          <span class="shot-cap"><span>Estrada da praia</span><svg aria-hidden="true"><use href="#i-camera"/></svg></span>
+        </button>
+        <button type="button" class="shot reveal" data-lightbox="assets/celular.webp" data-alt="Celular do jogo aberto sobre a rua, com aplicativos como Contatos, Mensagens, Clique e Mod Menu" data-caption="Celular no jogo — apps, câmera e Mod Menu">
+          <picture>
+            <source type="image/webp" srcset="assets/celular.webp">
+            <img src="assets/celular.jpg" alt="Celular do jogo aberto sobre a rua, com aplicativos como Contatos, Mensagens, Clique e Mod Menu" loading="lazy" width="1200" height="704">
+          </picture>
+          <span class="shot-cap"><span>Celular no jogo</span><svg aria-hidden="true"><use href="#i-camera"/></svg></span>
+        </button>
+        <button type="button" class="shot reveal" data-lightbox="assets/modmenu.webp" data-alt="Mod Menu de depuração aberto no celular do jogo, com opções como invencível, munição infinita e voar" data-caption="Mod Menu — opções de depuração dentro do celular">
+          <picture>
+            <source type="image/webp" srcset="assets/modmenu.webp">
+            <img src="assets/modmenu.jpg" alt="Mod Menu de depuração aberto no celular do jogo, com opções como invencível, munição infinita e voar" loading="lazy" width="1200" height="704">
+          </picture>
+          <span class="shot-cap"><span>Mod Menu (depuração)</span><svg aria-hidden="true"><use href="#i-camera"/></svg></span>
+        </button>
+        <button type="button" class="shot reveal" data-lightbox="assets/helicoptero.webp" data-alt="Helicóptero do jogo sobrevoando casas e ruas de Praia do Rosa ao pôr do sol, com HUD de altitude e velocidade" data-caption="Helicóptero — voo livre sobre Praia do Rosa ao pôr do sol">
+          <picture>
+            <source type="image/webp" srcset="assets/helicoptero.webp">
+            <img src="assets/helicoptero.jpg" alt="Helicóptero do jogo sobrevoando casas e ruas de Praia do Rosa ao pôr do sol, com HUD de altitude e velocidade" loading="lazy" width="1200" height="704">
+          </picture>
+          <span class="shot-cap"><span>Helicóptero ao pôr do sol</span><svg aria-hidden="true"><use href="#i-camera"/></svg></span>
+        </button>
+      </div>
+      <div class="gallery-actions reveal">
+        <a class="btn btn-sm btn-outline" href="demo/index.html" data-link="demo" data-label-ready="Jogar demo agora" data-label-soon="Demo pública em breve"><svg width="16" height="16" aria-hidden="true"><use href="#i-play"/></svg> Jogar demo agora</a>
+        <span class="gallery-hint">As capturas são do mesmo build da demo. No celular, o jogo usa controles de toque.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Andamento ===== -->
+  <section class="section" id="andamento" aria-labelledby="andamentoTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Andamento</p>
+        <h2 class="section-title" id="andamentoTitle">O que já existe e para onde vamos</h2>
+        <p class="section-lead">Um retrato honesto do que já está jogável na demo e do que ainda depende de apoio para sair do papel.</p>
+      </div>
+
+      <div class="status-grid">
+        <article class="status-card reveal">
+          <h3><svg aria-hidden="true"><use href="#i-check"/></svg> Já está no build atual</h3>
+          <ul class="check-list">
+            <li>Mundo aberto com praias, centro, morros, pier e pontos de interesse <small>Baseado em dados reais de Imbituba (OSM/DEM), em versão estilizada</small></li>
+            <li>Missões, história, bicos e celular in-game <small>Com objetivos, diálogos e recompensas</small></li>
+            <li>Carros, motos, bikes, skate, patins, prancha e veículos aquáticos <small>Modelos importados e montarias com física própria</small></li>
+            <li>Modos extras: corrida de rua, sobrevivência, esportes radicais e modo visita</li>
+            <li>HUD própria com minimapa, editor de HUD e governador de qualidade <small>Pensado para rodar em celulares e computadores modestos</small></li>
+            <li>Um único arquivo offline, sem bibliotecas externas e sem rede em tempo de execução</li>
+          </ul>
+        </article>
+
+        <article class="status-card next reveal">
+          <h3><svg aria-hidden="true"><use href="#i-rocket"/></svg> Próximos passos com apoio da comunidade</h3>
+          <ul class="check-list next">
+            <li>Publicar a demo no itch.io e manter atualizações estáveis</li>
+            <li>Mais missões, bicos e história <small>Novos arcos de personagens e mais coisas para fazer no dia a dia</small></li>
+            <li>Bairros e praias novas, interiores e clima dinâmico</li>
+            <li>Som e trilha sonora original, com mais efeitos e vozes</li>
+            <li>Testes em aparelhos reais e correção dos bugs conhecidos <small>Estabilidade e desempenho em celulares variados</small></li>
+            <li>Builds para desktop (Windows) e Android, acessibilidade e textos em inglês e espanhol</li>
+          </ul>
+          <p class="status-foot">As faixas abaixo são só uma referência de prioridades — nada é prometido para uma data exata. O ritmo depende do apoio que chegar, e cada etapa concluída é publicada aqui.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Autor ===== -->
+  <section class="section" id="autor" aria-labelledby="autorTitle">
+    <div class="wrap">
+      <div class="author-panel reveal">
+        <div class="author-badge" aria-hidden="true"><span>MA</span></div>
+        <div class="author-body">
+          <p class="kicker">Quem está por trás</p>
+          <h2 class="section-title" id="autorTitle"><span id="autorNome">Projeto independente</span> <span class="author-local" id="autorLocal">Imbituba, SC</span></h2>
+          <p class="author-bio" id="autorBio">MARÉ ALTA é um projeto independente de jogos, sem estúdio nem publisher por trás. O mundo é construído em WebGL2 por código próprio, do zero, e evolui em etapas com o retorno de quem joga.</p>
+          <ul class="author-points">
+            <li>Código, mundo e boa parte dos modelos, texturas e sons são feitos no próprio projeto; modelos e sons importados de terceiros são creditados no projeto.</li>
+            <li>Prestação de contas: o que foi arrecadado e o que foi entregue ficam registrados nesta página.</li>
+            <li>Contato direto pelo e-mail publicado no rodapé para dúvidas, comprovantes e relatos de bugs.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Como apoiar ===== -->
+  <section class="section section--alt" id="apoio" aria-labelledby="apoioTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Apoio opcional</p>
+        <h2 class="section-title" id="apoioTitle">Se quiser apoiar, sem pressa</h2>
+        <p class="section-lead">A demo é gratuita e vai continuar sendo. Se quiser ajudar a manter o desenvolvimento, escolha o caminho que fizer mais sentido — Pix no Brasil, PayPal em dólar, Catarse, Apoia.se ou itch.io — ou apenas compartilhe. Nenhuma dessas formas é obrigatória.</p>
+      </div>
+
+      <div class="support-grid">
+        <article class="pay-card reveal" aria-labelledby="pixTitle">
+          <div class="pay-card-top">
+            <span class="pay-badge"><svg aria-hidden="true"><use href="#i-pix"/></svg> Pix direto</span>
+            <span class="pay-badge" style="background:rgba(185,246,202,.1);border-color:rgba(185,246,202,.3)" data-pix-ready="0">Sem taxa</span>
+          </div>
+          <h3 id="pixTitle">Pix de qualquer valor</h3>
+          <p>O caminho mais direto: o valor cai inteiro no projeto, sem taxa de plataforma. Escolha um nível de agradecimento ou envie o valor que quiser.</p>
+          <ol class="pay-steps">
+            <li>Toque em <strong>Gerar Pix</strong> e escolha o valor;</li>
+            <li>Pague pelo QR Code ou pelo Pix Copia e Cola;</li>
+            <li>Se quiser aparecer na lista de apoiadores ou receber uma recompensa, guarde o comprovante e envie pelo e-mail de contato.</li>
+          </ol>
+          <div class="pay-actions">
+            <button type="button" class="btn btn-sun" id="openPixFree" data-pix-ready="0">Gerar Pix <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button type="button" class="btn btn-outline" id="copyPixKey" data-pix-ready="0"><svg width="18" height="18" aria-hidden="true"><use href="#i-copy"/></svg> Copiar chave Pix</button>
+          </div>
+          <div class="pay-meta">
+            <span id="pixBeneficiary">Pagamento via Pix em breve. Enquanto isso, fale com o projeto.</span>
+            <span><strong>Status:</strong> <span id="pixStatus">Pix em breve</span></span>
+          </div>
+        </article>
+
+        <div class="channel-col">
+          <article class="support-card reveal" data-link-card="catarse">
+            <span class="channel-icon"><svg aria-hidden="true"><use href="#i-flag"/></svg></span>
+            <div class="channel-body">
+              <h4>Catarse <span class="support-status">Em breve</span></h4>
+              <p>Campanha na plataforma com meta e prazo, para quem prefere apoiar com cartão ou boleto.</p>
+            </div>
+            <a class="btn btn-sm btn-outline" href="#apoio" data-link="catarse" data-label-ready="Ver campanha" data-label-soon="Em breve" aria-disabled="true">Em breve</a>
+          </article>
+
+          <article class="support-card reveal" data-link-card="apoia">
+            <span class="channel-icon"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
+            <div class="channel-body">
+              <h4>Apoia.se <span class="support-status">Em breve</span></h4>
+              <p>Apoio mensal e opcional, para quem quiser ajudar de forma contínua.</p>
+            </div>
+            <a class="btn btn-sm btn-outline" href="#apoio" data-link="apoia" data-label-ready="Apoiar no Apoia.se" data-label-soon="Em breve" aria-disabled="true">Em breve</a>
+          </article>
+
+          <article class="support-card reveal" data-link-card="itch">
+            <span class="channel-icon"><svg aria-hidden="true"><use href="#i-gamepad"/></svg></span>
+            <div class="channel-body">
+              <h4>itch.io <span class="support-status">Em breve</span></h4>
+              <p>Página do jogo para jogar a demo no navegador, baixar builds e conhecer a versão completa.</p>
+            </div>
+            <a class="btn btn-sm btn-outline" href="#apoio" data-link="itch" data-label-ready="Ver no itch.io" data-label-soon="Em breve" aria-disabled="true">Em breve</a>
+          </article>
+
+          <article class="support-card reveal">
+            <span class="channel-icon"><svg aria-hidden="true"><use href="#i-world"/></svg></span>
+            <div class="channel-body">
+              <h4>PayPal (USD) <span class="support-status">No ar</span></h4>
+              <p>Para quem está fora do Brasil ou prefere pagar em dólar, com QR Code no app do PayPal.</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline" id="openPaypal">Ver QR Code</button>
+          </article>
+
+          <article class="support-card reveal">
+            <span class="channel-icon"><svg aria-hidden="true"><use href="#i-share"/></svg></span>
+            <div class="channel-body">
+              <h4>Compartilhar <span class="support-status">Grátis</span></h4>
+              <p>Não pode ou não quer contribuir com dinheiro? Tudo bem — compartilhar também ajuda bastante.</p>
+            </div>
+            <a class="btn btn-sm btn-mint" href="#divulgar">Compartilhar</a>
+          </article>
+        </div>
+      </div>
+
+      <p class="support-note reveal">Os canais marcados como “em breve” estão em preparação. Quando cada um for publicado, o botão correspondente passa a apontar para ele.</p>
+    </div>
+  </section>
+
+  <!-- ===== Novidades ===== -->
+  <section class="section section--alt" id="novidades" aria-labelledby="novidadesTitle">
+    <div class="wrap">
+      <div class="notify-panel reveal">
+        <div class="notify-copy">
+          <p class="kicker">Novidades</p>
+          <h2 class="section-title" id="novidadesTitle">Quer receber novidades do projeto?</h2>
+          <p class="section-lead">Se quiser, deixe seu e-mail para receber avisos de novos builds da demo e das próximas etapas. Sem spam e sem frequência fixa — dá para sair quando quiser.</p>
+        </div>
+        <form class="notify-form" id="newsletterForm" novalidate>
+          <label class="sr-only" for="newsletterEmail">Seu e-mail</label>
+          <div class="notify-row">
+            <input type="email" id="newsletterEmail" name="email" placeholder="seu@email.com" autocomplete="email" inputmode="email" required>
+            <button type="submit" class="btn btn-sun"><svg width="18" height="18" aria-hidden="true"><use href="#i-bell"/></svg> Receber novidades</button>
+          </div>
+          <p class="notify-status" id="newsletterStatus" role="status">Seu e-mail é usado só para avisos do MARÉ ALTA.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Recompensas ===== -->
+  <section class="section" id="recompensas" aria-labelledby="recTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Agradecimentos</p>
+        <h2 class="section-title" id="recTitle">Um obrigado para cada tamanho de maré</h2>
+        <p class="section-lead">Não é pré-venda nem obrigação: são níveis de agradecimento para quem quiser apoiar. Cada nível inclui os anteriores, e as recompensas são digitais — enviadas por e-mail ou pelo itch.io conforme o nível escolhido.</p>
+      </div>
+
+      <div id="tiers" class="tiers" aria-live="polite"></div>
+
+      <p class="tiers-note reveal"><svg width="14" height="14" aria-hidden="true" style="display:inline;vertical-align:-2px"><use href="#i-info"/></svg> Os valores são uma proposta inicial e podem ser ajustados até o lançamento oficial da campanha. A cópia digital da versão completa tem previsão de entrega de até 12 meses após a campanha; se o prazo não for cumprido, o projeto avisa e combina reembolso ou nova data com quem apoiou. Não há itens físicos nesta campanha.</p>
+    </div>
+  </section>
+
+  <!-- ===== Transparência ===== -->
+  <section class="section section--alt" id="transparencia" aria-labelledby="transpTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Transparência</p>
+        <h2 class="section-title" id="transpTitle">Como o apoio seria usado</h2>
+        <p class="section-lead">Um planejamento de orçamento para a próxima etapa, caso o apoio chegue perto da meta de referência de R$ 12.000. É uma estimativa, não uma promessa fechada: o projeto anda no ritmo que o apoio permitir e publica o que foi feito.</p>
+      </div>
+
+      <div class="transp-grid">
+        <div class="budget-panel reveal">
+          <h3>Orçamento planejado <span id="budgetTotal">R$ 12.000,00</span></h3>
+          <div id="budgetBars"></div>
+        </div>
+
+        <div class="reveal">
+          <h3 class="goals-title">Prioridades por faixa de apoio</h3>
+          <ul class="goals-list" id="goalsList"></ul>
+          <p class="goals-foot">Valores planejados, atualizados em <span id="updatedAt">—</span>. Se o apoio não chegar à meta, o projeto continua com o que arrecadou e informa o que foi feito.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Apoiadores ===== -->
+  <section class="section" id="apoiadores" aria-labelledby="apoiadoresTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Agradecimentos</p>
+        <h2 class="section-title" id="apoiadoresTitle">Quem já apoiou</h2>
+        <p class="section-lead">Um agradecimento a quem já apoiou o projeto. Se você apoiou e quiser aparecer aqui, envie o comprovante (ou o e-mail de confirmação) com o nome que preferir.</p>
+      </div>
+      <div class="supporters-wall reveal" id="supportersWall"></div>
+      <p class="supporters-note reveal">Prefere ficar no anonimato? Sem problema: é só pedir para entrar como “Anônimo”.</p>
+    </div>
+  </section>
+
+  <!-- ===== Divulgação ===== -->
+  <section class="section section--alt" id="divulgar" aria-labelledby="divulgarTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Sem gastar nada</p>
+        <h2 class="section-title" id="divulgarTitle">Compartilhar também ajuda</h2>
+        <p class="section-lead">Se o projeto fizer sentido para você, compartilhar com amigos ou redes já ajuda a demo a chegar em mais gente. Sem compromisso.</p>
+      </div>
+
+      <div class="share-grid">
+        <div class="share-panel reveal">
+          <h3>Texto pronto para compartilhar</h3>
+          <p>É este o recado que será copiado com o link deste site:</p>
+          <blockquote class="sample-pitch">Conheça MARÉ ALTA: um jogo de ação em mundo aberto em Imbituba (SC), feito em WebGL2 para rodar no navegador e no celular. A demo já está disponível para jogar de graça.</blockquote>
+          <button type="button" class="btn btn-sun" id="copyPitch"><svg width="18" height="18" aria-hidden="true"><use href="#i-copy"/></svg> Copiar texto + link</button>
+        </div>
+
+        <div class="share-panel reveal">
+          <h3>Escolha onde compartilhar</h3>
+          <p>Escolha uma rede ou copie o endereço do site:</p>
+          <div class="share-buttons">
+            <a class="btn btn-sm btn-outline" href="#" data-share="whatsapp" rel="noopener noreferrer">WhatsApp</a>
+            <a class="btn btn-sm btn-outline" href="#" data-share="x" rel="noopener noreferrer">X / Twitter</a>
+            <a class="btn btn-sm btn-outline" href="#" data-share="telegram" rel="noopener noreferrer">Telegram</a>
+            <a class="btn btn-sm btn-outline" href="#" data-share="facebook" rel="noopener noreferrer">Facebook</a>
+            <button type="button" class="btn btn-sm btn-mint" id="copyLink"><svg width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg> Copiar link do site</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Dúvidas frequentes</p>
+        <h2 class="section-title" id="faqTitle">Dúvidas comuns</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq1">O Pix é seguro? Para quem vai o dinheiro? <svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="faq-a" id="faq1" hidden><p>Sim. O Pix vai direto para a chave do titular do projeto, sem intermediários. Ao gerar o QR Code, confira o nome de quem recebe antes de confirmar o pagamento no seu banco.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq2">Isto é uma pré-venda ou uma doação? <svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="faq-a" id="faq2" hidden><p>É um apoio ao desenvolvimento com recompensas de agradecimento. A demo já está disponível de graça; a versão completa ainda está em desenvolvimento, com previsão de entrega de até 12 meses após a campanha. Se o prazo não for cumprido, o projeto avisa e combina reembolso ou nova data com quem apoiou.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq3">E se o apoio não chegar ao valor planejado? <svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="faq-a" id="faq3" hidden><p>Não há prazo nem obrigação de bater a meta: o projeto continua com o que arrecadou, prioriza o que custa menos e conta o que foi feito. Na Catarse, as regras de meta e prazo — inclusive devolução, se a campanha for do tipo tudo-ou-nada — são as da plataforma e aparecem na página da campanha.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq4">Qual a diferença entre Pix, Catarse, Apoia.se e itch.io? <svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="faq-a" id="faq4" hidden><p>Cada canal é uma forma diferente de ajudar: o Pix é o caminho mais direto e sem taxa de plataforma; a Catarse é a campanha com meta, prazo e pagamento por cartão ou boleto; o Apoia.se é para quem prefere apoiar todo mês; e o itch.io é onde a demo e, no futuro, a versão completa ficam disponíveis. Todos os valores somam para o mesmo planejamento.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq5">Quando e como recebo minha recompensa? <svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="faq-a" id="faq5" hidden><p>Recompensas digitais (wallpaper, novidades, cópia digital, créditos) são enviadas pelo e-mail informado no apoio ou por código no itch.io. Créditos entram em uma atualização do jogo. Não há itens físicos nesta campanha.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq6">Preciso pagar para jogar? <svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="faq-a" id="faq6" hidden><p>Não para experimentar: a demo está disponível agora, de graça, no navegador. O plano é manter a demo gratuita e oferecer a versão completa por compra ou como recompensa de apoio a partir de R$ 80.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq7">O jogo usa lugares e pessoas reais? <svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="faq-a" id="faq7" hidden><p>O cenário é inspirado em Imbituba e construído a partir de dados geográficos reais, mas é uma recriação estilizada e aproximada. Personagens, empresas e situações são fictícios, e o jogo tem uma proposta de ação sem sangue.</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button type="button" class="faq-q" aria-expanded="false" aria-controls="faq8">Como faço para aparecer na lista de apoiadores? <svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="faq-a" id="faq8" hidden><p>Depois de apoiar pelo Pix ou por uma das plataformas, envie o comprovante ou o e-mail de confirmação para o contato do projeto com o nome que deseja exibir (ou “Anônimo”). Os nomes entram nesta página e, nos níveis certos, nos créditos do jogo.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Rodapé ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#inicio">MARÉ <b>ALTA</b><small>IMBITUBA</small></a>
+        <p>Jogo de ação em mundo aberto inspirado em Imbituba (SC), feito em WebGL2 para rodar no navegador e no celular. Projeto independente, com apoio opcional da comunidade.</p>
+        <p class="footer-lang"><a href="en/index.html" hreflang="en" lang="en">Read in English →</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegue</h4>
+        <ul>
+          <li><a href="#demo">Jogar a demo</a></li>
+          <li><a href="#jogo">O jogo</a></li>
+          <li><a href="#galeria">Capturas</a></li>
+          <li><a href="#andamento">Andamento</a></li>
+          <li><a href="#autor">Quem faz</a></li>
+          <li><a href="#recompensas">Recompensas</a></li>
+          <li><a href="#transparencia">Transparência</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Acompanhe e apoie</h4>
+        <ul>
+          <li><a href="#apoio">Pix (opcional)</a></li>
+          <li><a href="#apoio" data-link="catarse">Catarse</a></li>
+          <li><a href="#apoio" data-link="apoia">Apoia.se</a></li>
+          <li><a href="#apoio" data-link="itch">itch.io</a></li>
+          <li><a href="#apoio" data-link="x">X / Twitter</a></li>
+          <li><a href="#apoio" data-link="discord">Discord</a></li>
+          <li><a href="#apoio" data-contact="email">E-mail de contato</a></li>
+          <li><a href="#apoio" data-contact="whatsapp">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> MARÉ ALTA · Projeto independente em Imbituba, SC.</p>
+      <p>Capturas reais do build em desenvolvimento. Pessoas, empresas e lugares são aproximações fictícias. QR Code: qrcode-generator (MIT).</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Toast ===== -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- ===== Diálogo Pix ===== -->
+<dialog id="pixDialog" class="dialog pix-dialog" aria-labelledby="pixDialogTitle">
+  <div class="dialog-inner">
+    <button type="button" class="dialog-close" data-close-dialog aria-label="Fechar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+    <h2 id="pixDialogTitle" class="dialog-title">Apoiar via Pix</h2>
+    <p class="dialog-sub">Escaneie o QR Code no app do seu banco ou use o Pix Copia e Cola abaixo. O valor já vai preenchido quando você escolheu uma recompensa.</p>
+    <div class="pix-amount-row">
+      <span class="pix-amount" id="pixAmount">Valor livre</span>
+      <span class="pix-beneficiary" id="pixDialogBeneficiary"></span>
+    </div>
+    <div class="pix-qr" id="pixQr" aria-live="polite"></div>
+    <ol class="pix-steps">
+      <li>Abra o app do banco e escolha <strong>Pix</strong>;</li>
+      <li>Aponte a câmera para o QR Code ou escolha <strong>Pix Copia e Cola</strong> e cole o código;</li>
+      <li>Confira o valor e o recebedor e confirme o pagamento.</li>
+    </ol>
+    <textarea id="pixCode" class="pix-code" rows="3" readonly aria-label="Código Pix copia e cola"></textarea>
+    <div class="pix-actions">
+      <button type="button" class="btn btn-sun" id="copyPixCode"><svg width="18" height="18" aria-hidden="true"><use href="#i-copy"/></svg> Copiar código Pix</button>
+      <button type="button" class="btn btn-outline btn-sm" id="pixDialogKeyCopy">Copiar chave</button>
+      <button type="button" class="btn btn-ghost" id="pixOtherAmount" hidden>Trocar valor</button>
+    </div>
+    <p class="pix-receipt">Depois de pagar, guarde o comprovante: se quiser entrar na lista de apoiadores ou receber uma recompensa, é só enviá-lo pelo e-mail de contato.</p>
+  </div>
+</dialog>
+
+<!-- ===== Diálogo PayPal ===== -->
+<dialog id="paypalDialog" class="dialog pix-dialog" aria-labelledby="paypalDialogTitle">
+  <div class="dialog-inner">
+    <button type="button" class="dialog-close" data-close-dialog aria-label="Fechar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+    <h2 id="paypalDialogTitle" class="dialog-title">Apoio via PayPal</h2>
+    <p class="dialog-sub">Para quem está fora do Brasil ou prefere pagar em dólar (USD). Abra o app do PayPal, toque no ícone de câmera ou QR Code e aponte para o código.</p>
+    <div class="paypal-qr">
+      <img src="assets/paypal-qr.png" width="870" height="924" alt="QR Code de pagamento via PayPal em dólar" loading="lazy" decoding="async">
+    </div>
+    <p class="pix-receipt">O PayPal cobra em dólares e aplica as tarifas da própria plataforma. Se quiser entrar na lista de apoiadores ou receber uma recompensa, guarde o comprovante e envie pelo e-mail de contato.</p>
+  </div>
+</dialog>
+
+<!-- ===== Lightbox da galeria ===== -->
+<dialog id="lightboxDialog" class="lightbox" aria-label="Galeria de capturas do jogo">
+  <div class="lightbox-frame">
+    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Fechar imagem">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+    <img id="lightboxImg" class="lightbox-img" src="assets/beach.webp" alt="">
+    <div class="lightbox-bar">
+      <span id="lightboxCap" class="lightbox-cap"></span>
+      <div class="lightbox-nav">
+        <button type="button" id="lightboxPrev" aria-label="Imagem anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-left"/></svg></button>
+        <button type="button" id="lightboxNext" aria-label="Próxima imagem"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<noscript>
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:200;padding:14px 18px;background:#ffd23f;color:#14210a;font:700 14px system-ui,sans-serif;text-align:center">
+    Ative o JavaScript para ver as recompensas, o Pix e gerar o QR Code. O restante do site funciona normalmente.
+  </div>
+</noscript>
+
+<script src="js/config.js?v=20261221c"></script>
+<script src="vendor/qrcode.js?v=20261221c"></script>
+<script src="js/pix.js?v=20261221c"></script>
+<script src="js/app.js?v=20261221c"></script>
+</body>
+</html>
