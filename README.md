@@ -121,7 +121,9 @@ site/
 
 A galeria tem seis capturas reais (praia, centro, estrada da praia, celular,
 Mod Menu e helicóptero em Praia do Rosa); cada botão aponta para o `.webp`
-ampliado e o `<picture>` serve `.webp` com fallback `.jpg`.
+ampliado e o `<picture>` serve `.webp` com fallback `.jpg`. A imagem da praia
+(`beach.webp`/`beach.jpg`, 1920x1263, ~169 KB/~280 KB) é a arte melhorada da
+cena do hero, feita a partir da captura do jogo (sem o ícone de HUD original).
 
 ## Efeitos e animações
 
@@ -152,9 +154,12 @@ Os efeitos de ponteiro (luz, ímã e inclinação) só são ligados em aparelhos
 `(hover: hover) and (pointer: fine)`; no toque, o site fica só com as animações
 leves de rolagem/entrada.
 
-`index.html` e `en/index.html` carregam `styles.css`, `js/app.js` e os demais
-scripts com `?v=20261221c` para furar o cache do navegador. Ao editar CSS ou JS,
-troque esse valor nos dois arquivos para a versão nova aparecer na hora.
+`index.html` e `en/index.html` carregam `styles.css` e os scripts com
+`?v=20261223b` e a imagem da praia (`beach.webp`/`beach.jpg`) com `?v=20261223a`
+para furar o cache do navegador. Ao editar CSS, JS ou trocar uma imagem mantendo
+o nome, suba o `?v=` correspondente nos dois arquivos (PT e EN). O `app.js`
+aceita `?v=` no caminho do `data-lightbox` da galeria (a checagem de segurança
+permite só arquivos de `assets/` com query simples).
 
 ## Privacidade e limites
 
@@ -174,9 +179,11 @@ troque esse valor nos dois arquivos para a versão nova aparecer na hora.
   para terceiros.
 - O progresso (`arrecadado`, `apoiadores`, `apoiadoresLista`) é manual: atualize
   o `config.js` conforme confirmar os apoios (Pix, PayPal, Catarse, Apoia.se).
-- As capturas em `assets/` são do build v11 (`_src_v11`) e podem ser trocadas
-  mantendo os mesmos nomes: `beach`, `cidade`, `moto`, `celular`, `modmenu` e
-  `helicoptero` em `.webp`/`.jpg`.
+- As demais capturas em `assets/` são do build v11 (`_src_v11`) e podem ser
+  trocadas mantendo os mesmos nomes: `cidade`, `moto`, `celular`, `modmenu` e
+  `helicoptero` em `.webp`/`.jpg`. `beach` já usa a arte melhorada do hero
+  (1920x1263). A imagem do hero fica em `beach.webp`/`beach.jpg`; em telas até
+  860px o enquadramento vai para a direita da cena (praia e palmeira).
 - O QR Code usa `qrcode-generator`, licença MIT (Kazuhiko Arase).
 - A demo em `demo/jogo.html` sai do build do MARÉ ALTA preservado em `_src_v12/`
   (`python pack.py <saida>`), otimizado para abrir rápido: a tela de título não

@@ -344,8 +344,8 @@ ul, ol { margin: 0; padding: 0; }
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, rgba(7, 26, 34, .62) 0%, rgba(7, 26, 34, .18) 34%, rgba(7, 26, 34, .78) 74%, #071a22 100%),
-    radial-gradient(80% 60% at 15% 90%, rgba(7, 26, 34, .72), transparent 70%);
+    linear-gradient(180deg, rgba(7, 26, 34, .54) 0%, rgba(7, 26, 34, .12) 34%, rgba(7, 26, 34, .72) 74%, #071a22 100%),
+    radial-gradient(80% 60% at 15% 90%, rgba(7, 26, 34, .62), transparent 70%);
 }
 
 .hero-grid {
@@ -357,6 +357,8 @@ ul, ol { margin: 0; padding: 0; }
 @media (max-width: 860px) {
   .hero { align-items: flex-end; }
   .hero-grid { grid-template-columns: 1fr; }
+  /* em telas estreitas o recorte vai para o lado direito da cena, onde estão a praia e a palmeira */
+  .hero-bg img { object-position: 82% 58%; }
 }
 
 .hero-title {

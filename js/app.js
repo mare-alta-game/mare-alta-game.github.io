@@ -783,7 +783,7 @@
       current = (index + items.length) % items.length;
       var btn = items[current];
       var src = btn.dataset.lightbox || '';
-      if (!/^(assets\/|\.\.\/assets\/)[A-Za-z0-9._-]+\.(webp|jpg|jpeg|png)$/i.test(src)) return;
+      if (!/^(assets\/|\.\.\/assets\/)[A-Za-z0-9._-]+\.(webp|jpg|jpeg|png)(\?[A-Za-z0-9=&._-]*)?$/i.test(src)) return;
       if (closing) { clearTimeout(closing); closing = null; }
       dlg.classList.remove('is-closing');
       img.src = src;
