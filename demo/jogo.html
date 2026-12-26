@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b1d26">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/sExNwbnoqMwjuu8tAXI6oiwXQnfbBUiEe3QB9qgjfY=' 'sha256-i2qsMTDlhVwgYjrOVSW2UkbRAk2/9lsUnrFZ9zMkbF4='; style-src 'sha256-3AkbVGTKs95I6BMg9R/b/0YnylIX0iZPy/GDES7tfwo=' 'sha256-REEAgrmmnObVxgF/UzGbi3G/sYlx0dHO1qaeD8/NzOI='; img-src data: blob:; media-src http: https: blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/sExNwbnoqMwjuu8tAXI6oiwXQnfbBUiEe3QB9qgjfY=' 'sha256-Zg66BESV1FvwZqZuEAN+HNkyfXsDbnRlZ/vX951i/Eg='; style-src 'sha256-3AkbVGTKs95I6BMg9R/b/0YnylIX0iZPy/GDES7tfwo=' 'sha256-REEAgrmmnObVxgF/UzGbi3G/sYlx0dHO1qaeD8/NzOI='; img-src data: blob:; media-src http: https: blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Maré Alta · Imbituba</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#0b1d26;color:#fff;font:600 14px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:none;overscroll-behavior:none}
@@ -1170,7 +1170,7 @@ float shadowCsm(vec3 w, vec3 n){ int nc=int(uNC+0.5); float res=1.0, dl=dot(n,uS
 float shadowAt(vec3 w, vec3 n){ if(uShOn<0.5) return 1.0; if(uNC>0.5) return shadowCsm(w,n); vec4 p=uLVP*vec4(w+n*0.07,1.0); vec3 c=p.xyz/p.w*0.5+0.5; if(c.z>1.0) return 1.0; vec2 e=abs(c.xy-0.5)*2.0; float fade=smoothstep(0.82,1.0,max(e.x,e.y)); if(fade>=1.0) return 1.0;
  float t=uShT, s=0.0; c.z-=0.00042; s+=texture(uSh,vec3(c.xy+vec2(-t,-t)*0.75,c.z)); s+=texture(uSh,vec3(c.xy+vec2(t,-t)*0.75,c.z)); s+=texture(uSh,vec3(c.xy+vec2(-t,t)*0.75,c.z)); s+=texture(uSh,vec3(c.xy+vec2(t,t)*0.75,c.z)); s+=texture(uSh,vec3(c.xy,c.z)); s*=0.2; return mix(s,1.0,fade); }
 vec3 finish(vec3 col,float dist,vec3 V,vec3 w){ float f=1.0-exp(-dist*uFogD*(0.55+0.45*exp(-max(w.y,0.0)*0.02))); float sg=pow(max(dot(-V,uSunD),0.0),5.0);
- vec3 fc=uFog+uSunC*0.05*sg*(1.0-uNight); col=mix(col,fc,clamp(f,0.0,1.0)); col*=uExp; col=aces(col); float l=dot(col,vec3(.3,.59,.11)); col=mix(vec3(l),col,1.22); col=mix(col,col*col*(3.0-2.0*col),0.35); return pow(col,vec3(1.0/2.2)); }
+ vec3 fc=uFog+uSunC*0.05*sg*(1.0-uNight); col=mix(col,fc,clamp(f,0.0,1.0)); col*=uExp; col=aces(col); float l=dot(col,vec3(.3,.59,.11)); col=mix(vec3(l),col,1.30); col=mix(col,col*col*(3.0-2.0*col),0.42); return pow(col,vec3(1.0/2.2)); }
 uniform float uDbg,uFade,uSHon,uSDn; uniform vec3 uSH[9]; uniform vec4 uSD[8]; uniform vec4 uSDb[8];
 /* transparência por bits: limiar de Bayer 4x4 obtido por entrelaçamento de bits de (x,y); cross-fade de LOD e esmaecer na distância sem blend */
 bool ditherOut(float f){ uint xi=uint(gl_FragCoord.x)&3u, yi=uint(gl_FragCoord.y)&3u, ii=xi^yi; float th=(float(((ii&1u)<<3)|((yi&1u)<<2)|(ii&2u)|((yi&2u)>>1))+0.5)/16.0; return f>=0.0 ? th>=f : th<-f; }
@@ -1190,23 +1190,23 @@ void main(){
   vec2 D1=normalize(vec2(-1.0,0.25)),D2=normalize(vec2(-0.7,-0.6)),D3=normalize(vec2(-0.3,1.0)),D4=normalize(vec2(0.9,0.4));
   vec2 gd=D1*cos(dot(D1,wp)*0.09+t*0.85)*0.45+D2*cos(dot(D2,wp)*0.16+t*1.15)*0.3+D3*cos(dot(D3,wp)*0.31+t*1.6)*0.18*wf+D4*cos(dot(D4,wp)*0.55+t*2.1)*0.1*wf;
   vec2 g2=vec2(vn(wp*0.35+vec2(t*0.35,0.0)),vn(wp*0.35+5.0+vec2(0.0,t*0.3)))-0.5; vec2 g3=vec2(vn(wp*1.7+t*0.8),vn(wp*1.7+3.0-t*0.7))-0.5;
-  vec2 sl=gd*0.14*(0.4+0.6*wf)+g2*0.24*wf+g3*0.11*wg; vec3 nn=normalize(vec3(sl.x*amp,1.0,sl.y*amp));
+  vec2 sl=gd*0.19*(0.4+0.6*wf)+g2*0.27*wf+g3*0.11*wg; vec3 nn=normalize(vec3(sl.x*amp,1.0,sl.y*amp));
   float crest=clamp(dot(gd,D1)*0.9+0.2,0.0,1.0)*(1.0-lag); float sh=cw?max(vUV.x,0.0)*20.0:max(vW.x-cX,0.0);
   float ndv=max(dot(nn,V),0.0); float fr=0.02+0.98*pow(1.0-ndv,5.0);
-  float dk=1.0-exp(-sh*0.05); vec3 wc=mix(vec3(0.05,0.36,0.34),mix(vec3(0.01,0.16,0.22),vec3(0.004,0.05,0.11),smoothstep(0.3,1.0,dk)),smoothstep(0.0,0.5,dk));
+  float dk=1.0-exp(-sh*0.05); vec3 wc=mix(vec3(0.050,0.52,0.46),mix(vec3(0.012,0.27,0.35),vec3(0.004,0.09,0.21),smoothstep(0.3,1.0,dk)),smoothstep(0.0,0.5,dk));
   float inl=cw?vUV.y*0.8:step(vW.x,cX-30.0); wc=mix(wc,vec3(0.012,0.06,0.07),inl*0.85); fr*=1.0-0.45*inl; wc*=0.12+1.1*(uAmbS.g+uSunC.g*0.12);
   float sss=pow(clamp(dot(V,-uSunD)*0.5+0.5,0.0,1.0),3.0)*crest*(1.0-uNight); wc+=vec3(0.04,0.3,0.26)*sss*uSunC.g*0.35;
   vec3 r=reflect(-V,nn); r.y=abs(r.y); vec3 sk=mix(uSkyH,uSkyT,pow(clamp(r.y,0.0,1.0),0.45))+uSkyH*0.16*exp(-r.y*16.0);
   float rs=max(dot(r,uSunD),0.0); sk+=uSunC*(pow(rs,64.0)*0.4+pow(rs,6.0)*0.06)*(1.0-uNight*0.4)*(1.0-0.8*uWet);
   vec3 col=mix(wc,sk,clamp(fr,0.0,0.95));
   col+=uSunC*caus(wp,t)*0.45*(1.0-smoothstep(25.0,95.0,dist))*(1.0-0.85*inl)*exp(-sh*0.06)*(1.0-uNight)*(1.0-clamp(fr*1.6,0.0,1.0));
-  vec3 H=normalize(uSunD+V); float nh=max(dot(nn,H),0.0), rg=1.0+uWet*2.0; col+=uSunC*(pow(nh,420.0/rg)*3.0+pow(nh,60.0/rg)*0.18)*(1.0-uNight*0.35)*(1.0-0.7*uWet);
-  float wv=fract(t*0.11+wp.y*0.006+vn(wp*0.02)*0.6); float band=sh-(1.0-wv)*9.0; float surf=smoothstep(1.1,0.0,abs(band))*smoothstep(12.0,3.0,sh)*smoothstep(0.0,0.3,wv)*0.7;
-  float edge=(1.0-smoothstep(0.0,0.7+1.3*(0.5+0.5*sin(t*0.9+wp.y*0.045)),sh+(vn(wp*0.35+t*0.1)-0.5)*1.6))*0.8; float fn=vn(wp*0.9+vec2(t*0.3,0.0))*vn(wp*2.3-t*0.2);
-  float fo=max(edge*smoothstep(0.05,0.3,fn+0.15),surf*smoothstep(0.3,0.55,fn+0.2))*(cw?(1.0-vUV.y)*step(0.0,vUV.x+0.1):step(0.0,vW.x-cX+0.5));
-  fo=max(fo,smoothstep(0.62,0.85,crest+fn*0.5)*(0.12+0.88*uWet)*smoothstep(20.0,60.0,sh)*0.6*(1.0-lag));
+  vec3 H=normalize(uSunD+V); float nh=max(dot(nn,H),0.0), rg=1.0+uWet*2.0; col+=uSunC*(pow(nh,420.0/rg)*4.4+pow(nh,60.0/rg)*0.30)*(1.0-uNight*0.35)*(1.0-0.7*uWet);
+  float wv=fract(t*0.11+wp.y*0.006+vn(wp*0.02)*0.6); float band=sh-(1.0-wv)*9.0; float surf=smoothstep(1.6,0.0,abs(band))*smoothstep(14.0,3.0,sh)*smoothstep(0.0,0.3,wv)*0.9;
+  float edge=(1.0-smoothstep(0.0,0.95+1.7*(0.5+0.5*sin(t*0.9+wp.y*0.045)),sh+(vn(wp*0.35+t*0.1)-0.5)*1.8))*0.95; float fn=vn(wp*0.9+vec2(t*0.3,0.0))*vn(wp*2.3-t*0.2);
+  float fo=max(edge*smoothstep(0.04,0.28,fn+0.16),surf*smoothstep(0.28,0.52,fn+0.22))*(cw?(1.0-vUV.y)*step(0.0,vUV.x+0.1):step(0.0,vW.x-cX+0.5));
+  fo=max(fo,smoothstep(0.54,0.80,crest+fn*0.5)*(0.14+0.86*uWet)*smoothstep(18.0,55.0,sh)*0.8*(1.0-lag));
   if(uWet>0.05){ vec2 rc=wp*1.6; vec2 id=floor(rc); vec2 fq=fract(rc)-0.5; float ph=fract(t*1.3+h21(id)); col+=vec3(0.12)*smoothstep(0.06,0.0,abs(length(fq)-ph*0.45))*(1.0-ph)*uWet*(1.0-smoothstep(10.0,40.0,dist)); }
-  col=mix(col,vec3(0.95,0.97,1.0)*(0.1+0.9*(uAmbS.g*1.1+uSunC.g*0.16)),clamp(fo,0.0,1.0)*0.85);
+  col=mix(col,vec3(0.97,0.98,1.0)*(0.1+0.9*(uAmbS.g*1.1+uSunC.g*0.16)),clamp(fo,0.0,1.0)*0.92);
   o=vec4(finish(col,dist,V,vW),0.5); return; }
  if(mat>7.5&&mat<8.5){ vec4 t=texture(uSign,vUV); vec3 col=pow(t.rgb,vec3(2.2))*(1.0+uNight*1.8+0.15); col=mix(col,col*0.6,0.0); o=vec4(finish(col,dist,V,vW),1.0); return; }
  float sunK=1.0; float rimK=0.0; vec3 nL=n;
@@ -1219,16 +1219,16 @@ void main(){
     vec3 warm=vec3(1.0,0.66,0.32)*(0.6+0.5*h21(cell)); base=mix(glass,warm,lit); emis=warm*lit*1.1;
     if(h21(cell+8.0)>0.62 && abs(f.x-0.5)>0.11){ vec3 sh=mix(vec3(0.10,0.30,0.20),vec3(0.30,0.29,0.26),step(0.5,h21(cell+12.0))); base=pow(sh,vec3(2.2)); emis=vec3(0.0); }
     spec=0.55; shin=64.0; }
-   else { float ledge=step(f.y,0.06); float frame=step(abs(f.x-0.5),0.255)*step(abs(f.y-0.55),0.265)*wcell; if(frame>0.5) base=mix(base,vec3(0.86,0.85,0.80),0.42); base*=1.0-0.30*ledge; base*=0.93+0.14*vn(vec2(hz*0.5,vW.y*0.3)); base*=0.70+0.52*texture(uPk,vec2(hz*0.5,vW.y*0.5)).b; }
+   else { float ledge=step(f.y,0.06); float frame=step(abs(f.x-0.5),0.255)*step(abs(f.y-0.55),0.265)*wcell; if(frame>0.5) base=mix(base,vec3(0.90,0.88,0.83),0.48); base*=1.0-0.30*ledge; base*=0.93+0.14*vn(vec2(hz*0.5,vW.y*0.3)); base*=0.70+0.52*texture(uPk,vec2(hz*0.5,vW.y*0.5)).b; }
    base*=mix(0.72,1.0,smoothstep(0.0,3.6,vW.y)); base*=1.0-0.22*(1.0-smoothstep(0.25,0.95,vW.y)); } }
  else if(mat>1.5&&mat<2.5){ base*=0.55+0.95*texture(uPk,vW.xz*0.09).r; base*=0.85+0.22*vn(vW.xz*8.0); spec=0.15; shin=30.0;
    if(vUV.y>0.5){ float rs=floor((vUV.x+50.0)*0.01), l=vUV.x-rs*100.0, hw=ao*15.9375, a=abs(l)/hw, fl=fwidth(l)+1e-4; ao=1.0;
     base*=1.0-0.16*exp(-pow((a-0.48)/0.15,2.0)); base*=0.90+0.22*vn(vW.xz*0.35); float rp=step(0.88,h21(vec2(floor(a*2.4),floor(vUV.y*0.14)))); base*=1.0-0.18*rp;
     float ed=smoothstep(0.82,1.0,a+(vn(vW.xz*1.3)-0.5)*0.22); base=mix(base,vec3(0.125,0.105,0.070),ed*(rs>0.5?0.35:0.62));
     if(rs>0.5){ float al=abs(l), wr=0.62+0.38*vn(vW.xz*2.6), p=fract(vUV.y/12.0), fy=fwidth(vUV.y)/12.0, ds=vao(p,0.0,0.34,min(fy,0.16)+0.004), ln=vao(al,hw-0.46,hw-0.34,fl), ct=(rs<1.5||(rs>1.5&&rs<2.5))?(1.0-smoothstep(0.065-fl,0.065+fl,al))*min(1.0,0.13/(fl+0.065))*ds:0.0;
-     base=mix(base,vec3(0.56,0.56,0.53),ln*wr*0.85); base=mix(base,rs<1.5?vec3(0.62,0.40,0.045):vec3(0.56,0.56,0.53),ct*wr*0.9); } } }
+     base=mix(base,vec3(0.58,0.58,0.55),ln*wr*0.85); base=mix(base,rs<1.5?vec3(0.80,0.52,0.045):vec3(0.72,0.72,0.68),ct*wr*0.92); } } }
  else if(mat>2.5&&mat<3.5){ emis=base*(0.18+em*(0.22+uNight*1.9)); base*=0.2; }
- else if(mat>4.5&&mat<5.5){ rimK=1.0; spec=0.02; if(vUV.x>0.5){ float lf=leafN(vW,n); if(dist<140.0&&lf<0.82-0.95*abs(dot(n,V))) discard; float lt=clamp(leafT(vW,n)*3.4,0.0,1.6); base*=(0.20+0.98*lt)*(0.78+0.44*vn(vW.xz*0.7+vW.y*0.5)); base=mix(base,base*vec3(1.10,1.03,0.80),sat(lt-0.6)); nL=normalize(n+vec3((lf-0.5)*0.9,0.55,(0.5-lf)*0.9)); } else { base*=0.75+0.5*vn(vW.xz*0.8+vW.y*0.3); nL=normalize(n+vec3(0.0,0.7,0.0)); } }
+ else if(mat>4.5&&mat<5.5){ rimK=1.0; spec=0.02; if(vUV.x>0.5){ float lf=leafN(vW,n); if(dist<140.0&&lf<0.82-0.95*abs(dot(n,V))) discard; float lt=clamp(leafT(vW,n)*3.4,0.0,1.6); base*=(0.20+0.98*lt)*(0.76+0.50*vn(vW.xz*0.7+vW.y*0.5)); base=mix(base,base*vec3(1.18,1.10,0.78),sat(lt-0.55)); nL=normalize(n+vec3((lf-0.5)*0.9,0.55,(0.5-lf)*0.9)); } else { base*=0.75+0.5*vn(vW.xz*0.8+vW.y*0.3); nL=normalize(n+vec3(0.0,0.7,0.0)); } }
  else if(mat>5.5&&mat<6.5){ spec=1.0; shin=110.0; }
  else if(mat>6.5&&mat<7.5){ spec=1.0; shin=160.0; base=vec3(0.02,0.03,0.045); }
  else if(mat>8.5&&mat<9.5){ float wet=smoothstep(-16.0,-2.5,vW.x-coastX(vW.z)); base*=0.9+0.2*vn(vW.xz*3.5)+0.1*vn(vW.xz*14.0); base*=mix(1.0,0.62,wet); spec=0.05+wet*0.3; shin=mix(12.0,80.0,wet); }
@@ -1259,7 +1259,7 @@ void main(){
    base*=0.80+0.38*mg;
    base*=0.93+0.14*mg2;
    base*=0.88+0.16*vn(vW.xz*0.33)+0.10*vn(vW.xz*2.1);
-   base=mix(vec3(dot(base,vec3(0.3,0.59,0.11))),base,0.74);
+   base=mix(vec3(dot(base,vec3(0.3,0.59,0.11))),base,0.86);
    /* chão de mata: manchas de copa em duas escalas; a máscara vem do vértice (em) */
    float fk=em*0.96*(ct?1.0:smoothstep(20.0,40.0,vW.y));
    if(fk>0.01){
@@ -1308,7 +1308,7 @@ void main(){
  else if(mat>25.5&&mat<26.5){ /* copa em cartão (billboard cruzado): alpha test; perto a malha manda */
    if(em<0.5&&dist<14.0) discard;
    vec4 ct=texture(uTxF,vUV); if(ct.a*leafE(vW,vN)<0.38) discard; n=vec3(0.0,1.0,0.0);
-   base=pow(ct.rgb,vec3(2.2))*0.92*(em>0.5?vC*2.0:vec3(1.0)); base=mix(vec3(dot(base,vec3(0.3,0.6,0.1))),base,0.80); nL=normalize(vec3(uSunD.x*0.3,1.0,uSunD.z*0.3)); spec=0.0; shin=8.0; }
+   base=pow(ct.rgb,vec3(2.2))*0.92*(em>0.5?vC*2.0:vec3(1.0)); base=mix(vec3(dot(base,vec3(0.3,0.6,0.1))),base,0.96); nL=normalize(vec3(uSunD.x*0.3,1.0,uSunD.z*0.3)); spec=0.0; shin=8.0; }
  else if(mat>17.5){ spec=0.5; shin=50.0; }
  vec3 gib=vec3(0.0); if(uGI.w>0.5&&n.y>0.3){ vec2 gu=vec2((vW.x-uGI.x)/uGI.z+0.5,0.5-(vW.z-uGI.y)/uGI.z); vec2 ge=abs(gu-0.5)*2.0; float gf=1.0-smoothstep(0.85,0.98,max(ge.x,ge.y)); if(gf>0.0){ vec4 lm=textureLod(uLM,gu,0.0); float gk=gf*clamp((n.y-0.3)*2.0,0.0,1.0); ao*=mix(1.0,lm.a,0.9*gk); gib=lm.rgb*gk; } }
  if(n.y>0.5&&uSDn>0.5) ao*=sdAO(vW);
@@ -1353,15 +1353,15 @@ void main(){ vec4 q=uIVP*vec4(vN,1.0,1.0); vec3 d=normalize(q.xyz/q.w-uCam); flo
   float mw=exp(-pow(dot(d,normalize(vec3(0.55,0.35,-0.76))),2.0)*20.0)*(0.35+0.65*fbm(sp*5.0+2.0));
   vec3 stc=mix(vec3(1.0,0.86,0.72),vec3(0.75,0.85,1.0),h21(cell+1.7));
   c+=(stc*st*1.5+vec3(0.32,0.36,0.55)*mw*0.11)*smoothstep(0.02,0.35,h)*uNight*uNight*(1.0-cv); }
- if(h>0.0){ vec2 uv=d.xz/(h+0.2)*1.2+vec2(uTime*0.006,uTime*0.0022); float cl=fbm(uv)+0.32*fbm(uv*2.7+vec2(uTime*0.012,0.0))-0.16;
-  float cm=smoothstep(mix(0.50,0.16,cv),mix(0.77,0.50,cv),cl)*smoothstep(0.0,0.12,h);
-  float lit=clamp(fbm(uv+uSunD.xz*0.09)-cl+0.55,0.0,1.0);
-  vec3 cc=mix(uSkyH*0.5+vec3(0.07,0.075,0.09),vec3(1.0,0.98,0.95),0.35+0.65*lit)*(0.32+0.68*(uSunC/(uSunC+0.8))*1.5)*(0.16+0.84*day);
-  cc+=uSunC*0.3*pow(ps,5.0)*(1.0-smoothstep(0.35,0.85,cl))*day*(1.0-0.6*cv);
+ if(h>0.0){ vec2 uv=d.xz/(h+0.17)*1.08+vec2(uTime*0.006,uTime*0.0022); float cl=fbm(uv)+0.34*fbm(uv*2.7+vec2(uTime*0.012,0.0))-0.17;
+  float cm=smoothstep(mix(0.50,0.17,cv),mix(0.70,0.45,cv),cl)*smoothstep(0.0,0.11,h);
+  float lit=clamp(fbm(uv+uSunD.xz*0.12)-cl+0.57,0.0,1.0);
+  vec3 cc=mix(uSkyH*0.42+vec3(0.045,0.062,0.10),vec3(1.0,0.97,0.92),0.20+0.80*lit)*(0.32+0.70*(uSunC/(uSunC+0.8))*1.5)*(0.16+0.84*day);
+  cc+=uSunC*0.34*pow(ps,5.0)*(1.0-smoothstep(0.35,0.85,cl))*day*(1.0-0.6*cv);
   cc=mix(cc,cc*vec3(0.52,0.54,0.6),cv*0.75); cc=mix(cc,cc*0.3+vec3(0.02,0.026,0.045),uNight*0.85);
-  c=mix(c,cc,cm*(0.86+0.14*cv)*(1.0-smoothstep(0.75,1.0,h)*0.25)); }
+  c=mix(c,cc,cm*(0.90+0.12*cv)*(1.0-smoothstep(0.78,1.0,h)*0.25)); }
  float gy=dot(c,vec3(0.3,0.59,0.11)); c=mix(c,vec3(gy)*vec3(0.95,0.98,1.04),cv*0.5);
- c*=uExp; c=aces(c); c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.12); o=vec4(pow(c,vec3(1.0/2.2)),1.0); }`;
+ c*=uExp; c=aces(c); c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.28); c=mix(c,c*c*(3.0-2.0*c),0.40); o=vec4(pow(c,vec3(1.0/2.2)),1.0); }`;
   const PV = `#version 300 es
 layout(location=0) in vec2 aQ; layout(location=1) in vec4 aPS; layout(location=2) in vec4 aCA; layout(location=3) in vec2 aG;
 uniform mat4 uVP; uniform vec3 uRight, uUp; out vec2 vQ; out vec4 vCA; out float vGl; out float vAx;
@@ -1549,9 +1549,9 @@ void main(){ vec4 r=shp(vQ,vAx,vCA,vGl); if(r.x<0.0) discard; o=r; }`;
     [0, [0.1, 0.13, 0.24], [0.006, 0.012, 0.04], [0.028, 0.042, 0.085], [0.065, 0.085, 0.16], [0.025, 0.025, 0.04], [0.022, 0.032, 0.065], 1.6],
     [5.0, [0.12, 0.12, 0.22], [0.015, 0.035, 0.12], [0.22, 0.15, 0.24], [0.08, 0.1, 0.18], [0.045, 0.04, 0.055], [0.13, 0.11, 0.19], 1.35],
     [6.0, [1.5, 0.6, 0.28], [0.04, 0.09, 0.28], [0.95, 0.42, 0.3], [0.13, 0.15, 0.27], [0.09, 0.07, 0.08], [0.55, 0.32, 0.32], 1.1],
-    [7.8, [2.5, 1.9, 1.35], [0.08, 0.26, 0.72], [0.55, 0.66, 0.82], [0.3, 0.4, 0.6], [0.2, 0.18, 0.15], [0.5, 0.62, 0.76], 0.87],
-    [12, [3.1, 2.9, 2.7], [0.06, 0.24, 0.85], [0.55, 0.7, 0.95], [0.4, 0.55, 0.9], [0.26, 0.23, 0.19], [0.55, 0.7, 0.92], 0.78],
-    [16.5, [2.9, 2.4, 1.8], [0.08, 0.25, 0.75], [0.65, 0.72, 0.88], [0.38, 0.5, 0.8], [0.25, 0.21, 0.17], [0.62, 0.7, 0.86], 0.82],
+    [7.8, [2.7, 1.95, 1.30], [0.07, 0.30, 0.86], [0.62, 0.76, 0.94], [0.30, 0.42, 0.66], [0.20, 0.18, 0.14], [0.52, 0.68, 0.86], 0.86],
+    [12, [3.35, 3.10, 2.78], [0.055, 0.26, 0.98], [0.60, 0.80, 1.00], [0.40, 0.56, 0.96], [0.27, 0.24, 0.19], [0.52, 0.72, 0.97], 0.80],
+    [16.5, [3.35, 2.62, 1.72], [0.07, 0.27, 0.90], [0.72, 0.80, 0.96], [0.38, 0.52, 0.88], [0.28, 0.22, 0.16], [0.60, 0.74, 0.94], 0.84],
     [18, [2.3, 1.15, 0.45], [0.07, 0.17, 0.52], [1.0, 0.55, 0.3], [0.3, 0.35, 0.55], [0.22, 0.14, 0.1], [0.9, 0.55, 0.4], 0.92],
     [19, [0.9, 0.28, 0.12], [0.04, 0.07, 0.26], [0.95, 0.3, 0.25], [0.16, 0.16, 0.32], [0.12, 0.07, 0.08], [0.55, 0.25, 0.28], 1.2],
     [19.8, [0.1, 0.1, 0.18], [0.012, 0.03, 0.11], [0.16, 0.11, 0.26], [0.08, 0.095, 0.19], [0.045, 0.04, 0.065], [0.11, 0.09, 0.19], 1.45],
@@ -1560,7 +1560,7 @@ void main(){ vec4 r=shp(vQ,vAx,vCA,vGl); if(r.x<0.0) discard; o=r; }`;
   g.setTOD = (h) => {
     h = ((h % 24) + 24) % 24; let i = 0; while (i < KF.length - 2 && h >= KF[i + 1][0]) i++; const a = KF[i], b = KF[i + 1], t = (h - a[0]) / (b[0] - a[0]), mx = (A, B) => [lerp(A[0], B[0], t), lerp(A[1], B[1], t), lerp(A[2], B[2], t)];
     const e = g.env; e.sunCol = mx(a[1], b[1]); e.skyT = mx(a[2], b[2]); e.skyH = mx(a[3], b[3]); e.ambS = mx(a[4], b[4]); e.ambG = mx(a[5], b[5]); e.fog = mx(a[6], b[6]); e.exp = lerp(a[7], b[7], t);
-    e.night = 1 - smooth(5.3, 6.6, h) + smooth(18.8, 19.9, h); e.night = clamp(h < 12 ? 1 - smooth(5.2, 6.6, h) : smooth(18.8, 19.9, h), 0, 1); e.fogD = lerp(0.0024, 0.0010, 1 - e.night * 0.3); e.hour = h;
+    e.night = 1 - smooth(5.3, 6.6, h) + smooth(18.8, 19.9, h); e.night = clamp(h < 12 ? 1 - smooth(5.2, 6.6, h) : smooth(18.8, 19.9, h), 0, 1); e.fogD = lerp(0.0022, 0.00082, 1 - e.night * 0.3); e.hour = h;
     g.shCompute(e);
     const dayT = h >= 6 && h < 19.4, tt = dayT ? PI * (h - 6) / 13.4 : PI * (((h - 19.4 + 24) % 24)) / 10.6; const el = (dayT ? 1.15 : 0.9) * Math.sin(tt), az = Math.cos(tt);
     let dx = az * Math.cos(el * 0.95), dy = Math.sin(el), dz = -0.45 * Math.sin(tt) * Math.cos(el * 0.95); dy = Math.max(dy, 0.06); const l = Math.hypot(dx, dy, dz); sunDir = [dx / l, dy / l, dz / l]; e.sunDir = sunDir;
@@ -2551,7 +2551,27 @@ function mkLifeguard() { const m = new Mesh(); for (const [x, z] of [[-0.9, -0.9
 function mkBusStop() { const m = new Mesh(), c = [0.2, 0.55, 0.6]; for (const x of [-1.6, 1.6]) m.box(x - 0.05, 0, -0.55, x + 0.05, 2.5, -0.45, c, {}); m.box(-1.8, 2.5, -0.8, 1.8, 2.62, 0.6, c, {}); m.box(-1.55, 0.7, -0.52, 1.55, 2.4, -0.48, [0.1, 0.15, 0.2], { mat: 7 }); m.box(-1.2, 0.45, -0.5, 1.2, 0.55, -0.1, [0.45, 0.32, 0.2], { mat: 16 }); return m; }
 function mkContainer(c) { const m = new Mesh(); m.box(-3, 0, -1.2, 3, 2.6, 1.2, c, { mat: 15, aob: 0.7 }); return m; }
 function mkRock(seed, s) { const r = rng(seed), m = new Mesh(); for (let i = 0; i < 4; i++) m.sphere((r() - 0.5) * s, s * 0.3, (r() - 0.5) * s, s * (0.5 + r() * 0.5), s * (0.3 + r() * 0.35), s * (0.5 + r() * 0.5), 7, 5, jit([0.35, 0.33, 0.31], r, 0.25), { aob: 0.55 }); return m; }
+/* banhista/pedestre estático: ~170 tris, cores sorteadas pelo seed */
+function mkPerson(seed) {
+  const r = rng(seed), m = new Mesh(), M = { mat: 0 };
+  const skins = [[0.87, 0.68, 0.54], [0.64, 0.46, 0.34], [0.93, 0.78, 0.64], [0.47, 0.33, 0.24]];
+  const shirts = [[0.86, 0.2, 0.2], [0.2, 0.5, 0.85], [0.95, 0.85, 0.25], [0.95, 0.95, 0.92], [0.2, 0.7, 0.45], [0.9, 0.5, 0.15], [0.78, 0.32, 0.62], [0.12, 0.14, 0.2]];
+  const shorts = [[0.15, 0.2, 0.3], [0.85, 0.82, 0.7], [0.3, 0.3, 0.32], [0.75, 0.3, 0.25]];
+  const sk = skins[Math.floor(r() * skins.length)], sh = shirts[Math.floor(r() * shirts.length)], pa = shorts[Math.floor(r() * shorts.length)], hr = r() < 0.5 ? [0.12, 0.09, 0.07] : [0.3, 0.2, 0.1];
+  const st = r() < 0.5, sw = 0.06 + r() * 0.05;
+  m.box(-0.16, 0, -0.1 - (st ? sw : 0), -0.03, 0.84, 0.1, sk, M);
+  m.box(0.03, 0, -0.1 + (st ? sw : 0), 0.16, 0.84, 0.1, sk, M);
+  m.box(-0.17, 0.48, -0.12, -0.02, 0.86, 0.12, pa, M);
+  m.box(0.02, 0.48, -0.12, 0.17, 0.86, 0.12, pa, M);
+  m.box(-0.22, 0.82, -0.12, 0.22, 1.42, 0.12, sh, M);
+  m.box(-0.34, 0.86, -0.07, -0.22, 1.38, 0.07, sk, M);
+  m.box(0.22, 0.78 - (st ? 0.1 : 0), -0.07 - (st ? 0.1 : 0), 0.34, 1.38 - (st ? 0.1 : 0), 0.07 - (st ? 0.1 : 0), sk, M);
+  m.sphere(0, 1.56, 0, 0.125, 0.15, 0.125, 6, 4, sk, M);
+  m.sphere(0, 1.66, -0.015, 0.13, 0.1, 0.13, 6, 3, r() < 0.3 ? [0.88, 0.84, 0.72] : hr, M);
+  return m;
+}
 function buildProtos() {
+  PROTO.person = []; for (let i = 0; i < 14; i++) PROTO.person.push(mkPerson(700 + i * 13));
   PROTO.palm = [mkPalm(11, 9, 0.9), mkPalm(23, 11, 1.2), mkPalm(37, 7.5, 0.6), mkPalm(5, 10, 0.3)];
   PROTO.tree = [mkTree(3, 6.5, 2.8, [0.12, 0.3, 0.1]), mkTree(8, 8, 3.4, [0.14, 0.33, 0.11]), mkTree(15, 5.5, 2.4, [0.22, 0.36, 0.12]), mkTree(21, 7, 3.0, [0.1, 0.25, 0.1])];
   PROTO.forest = [mkTree(31, 8, 3.2, [0.10, 0.19, 0.085]), mkTree(32, 10, 3.8, [0.12, 0.21, 0.095]), mkTree(33, 7, 2.8, [0.14, 0.22, 0.10])];
@@ -3026,11 +3046,15 @@ function noPadAt(x, z) {
 /* perfil da praia: o DEM erra feio na faixa de areia (buracos abaixo do mar e dunas altas).
  * Entre a avenida e a água, impõe uma rampa suave de areia e devolve o DEM só no fundo. */
 function beachShape(x, z, h) {
-  if (z < -1180 || z > -540) return h;
+  if (z < -2300 || z > -540) return h;
   const c = GEO.coastX ? GEO.coastX(z) : 500, d = c - x;
   if (d < -40 || d > 175) return h;
-  const prof = d <= 8 ? d * 0.075 : 0.6 + (d - 8) * 0.048;
-  let t = (d - 120) / 55; t = t < 0 ? 0 : t > 1 ? 1 : t; t = t * t * (3 - 2 * t);
+  /* na Praia da Vila (z < -1180) a faixa de areia é mais larga e o DEM cru
+   * deixava um campo irregular entre a rua e a água; perfil mais suave e
+   * transição mais curta para não erguer a rua nem os lotes */
+  const vil = z < -1180;
+  const prof = d <= 8 ? d * 0.075 : 0.6 + (d - 8) * (vil ? 0.036 : 0.048);
+  let t = vil ? (d - 78) / 34 : (d - 120) / 55; t = t < 0 ? 0 : t > 1 ? 1 : t; t = t * t * (3 - 2 * t);
   const bh = prof < -3 ? -3 : prof;
   return h * t + bh * (1 - t);
 }
@@ -3359,13 +3383,14 @@ async function buildTerrainGeo() {
   const V = (x, z) => { const y = GEO.H(x, z) + 0.03, e = 4, gx = (GEO.H(x - e, z) - GEO.H(x + e, z)) / (2 * e), gz = (GEO.H(x, z - e) - GEO.H(x, z + e)) / (2 * e), l = Math.hypot(gx, 1, gz); return [x, y, z, gx / l, 1 / l, gz / l]; };
   const NT = GEO_TERRAIN_MAT;
   /* paleta natural: areia, grama, capim seco, terra e rocha (dessaturada, sem verde neon) */
-  const SAND = [0.68, 0.60, 0.42], SAND_D = [0.54, 0.47, 0.32], GRASS = [0.18, 0.21, 0.12], GRASS_L = [0.28, 0.31, 0.17], DRY = [0.44, 0.39, 0.24], DIRT = [0.34, 0.27, 0.17], ROCK = [0.36, 0.34, 0.31], ROCK_D = [0.24, 0.23, 0.21];
+  const SAND = [0.78, 0.69, 0.51], SAND_D = [0.64, 0.56, 0.41], GRASS = [0.16, 0.24, 0.11], GRASS_L = [0.27, 0.35, 0.16], DRY = [0.49, 0.43, 0.25], DIRT = [0.36, 0.28, 0.17], ROCK = [0.38, 0.36, 0.33], ROCK_D = [0.25, 0.24, 0.22];
   const mix3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   const c01 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
   /* cor do chão pela altura, inclinação, distância do mar e ruído — sem foto de satélite */
   const tcol = (x, z, h, slope) => {
     const d0 = COAST(z) - x, ds = GX.seaD ? -GX.seaD(x, z) : d0, d = ds < 85 ? ds : Math.max(85, d0), n1 = fbm(x * 0.035 + 5, z * 0.035 - 2, 3), n2 = fbm(x * 0.15, z * 0.15, 2), cl = CID.loaded ? CID.cls(x + (n1 - 0.5) * 46, z + (n2 - 0.5) * 40) : -1, rocky = cl === 7 && ds < 60, yard = cl === 10;
-    let sandK = c01((70 - d) / 55) * c01((6.5 - h) / 4.0); if (cl >= 0 && ds < 85 && d0 > 130 && cl > 2) sandK *= 0.25;
+    const vl = z < -1180 && z > -2300, shD = vl ? 102 : 70, sW = vl ? 32 : 55;
+    let sandK = c01((shD - d) / sW) * c01(((vl ? 7.5 : 6.5) - h) / (vl ? 3.6 : 4.0)); if (cl >= 0 && ds < 85 && d0 > 130 && cl > 2) sandK *= 0.25;
     const dune = c01((n1 - 0.50) * 3.2) * c01((320 - d) / 260) * c01((16 - h) / 11);
     sandK = rocky || yard ? 0 : Math.max(sandK, dune * 0.9);
     const dryK = c01((n2 - 0.42) * 2.2) * (1 - sandK) * 0.8;
@@ -3428,7 +3453,7 @@ function buildNetGeo() {
   const chB = GChunks(512), chD = GChunks(512), sw = [0.55, 0.535, 0.49];
   /* cor do piso por código do OSM (surface): asfalto, concreto, bloquete, pedra,
    * chão batido, cascalho, grama e areia. O material do shader acompanha. */
-  const PCOL = { 1: [0.172, 0.175, 0.182], 2: [0.40, 0.39, 0.36], 3: [0.43, 0.40, 0.35], 4: [0.34, 0.32, 0.29], 5: [0.36, 0.31, 0.235], 6: [0.46, 0.43, 0.37], 7: [0.24, 0.27, 0.15], 8: [0.62, 0.55, 0.42] };
+  const PCOL = { 1: [0.155, 0.160, 0.172], 2: [0.42, 0.41, 0.38], 3: [0.45, 0.42, 0.37], 4: [0.36, 0.34, 0.31], 5: [0.38, 0.33, 0.25], 6: [0.48, 0.45, 0.39], 7: [0.24, 0.30, 0.15], 8: [0.72, 0.65, 0.50] };
   const offLine = (p, off) => { const o = new Array(p.length); for (let i = 0; i < p.length; i++) { const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)]; let dx = b[0] - a[0], dz = b[1] - a[1]; const l = Math.hypot(dx, dz) || 1; o[i] = [p[i][0] - dz / l * off, p[i][1] + dx / l * off]; } return o; };
   /* altura da malha de terreno que está de fato na tela (grade de 12 m, +3 cm do build).
    * Tem que ser a MESMA interpolação do addQ: dois triângulos com diagonal (x,z)-(x1,z1).
@@ -4164,8 +4189,8 @@ async function buildPropsGeo() {
   let lastT = performance.now();
   const slice = async () => { if (GX.bg) return GX.slice(); if (performance.now() - lastT > 180) { lastT = performance.now(); if (GX.progress) GX.progress('Palmeiras e árvores…', 0.62); await tick(); } };
   if (GX.passIdx === 0) {
-  /* palmeiras acompanhando a orla real */
-  for (let z = -1200; z <= 700; z += 15) {
+  /* palmeiras acompanhando a orla real (inclui a Praia da Vila ao sul) */
+  for (let z = -2280; z <= 700; z += 15) {
     const c = COAST(z); if (c < 300) continue;
     const x = c - 12 - r() * 30, y = GEO.H(x, z);
     if (y < 0.6 || y > 30) continue;
@@ -4635,7 +4660,8 @@ const CITY_LABELS = [
   'MUSEU DA BALEIA', 'PORTO DE IMBITUBA', 'RODOVIÁRIA', 'PRAÇA HENRIQUE LAGE',
   'MERCADO DO PRODUTOR', 'ESCOLA', 'FAROL DE IMBITUBA', 'PRAIA DO PORTO',
   'CAMPO DO IAC', 'TERMINAL URBANO', 'DELEGACIA', 'BANCO DO BRASIL',
-  'TEATRO USINA', 'POSTO DE SAÚDE', 'IMBITUBA', 'BEM-VINDO'
+  'TEATRO USINA', 'POSTO DE SAÚDE', 'IMBITUBA', 'BEM-VINDO',
+  'PRAIA DA VILA'
 ];
 const CITY_COLS = 5, CITY_ROWS = 10;
 function citySignAtlas() {
@@ -5266,6 +5292,60 @@ function cityOrla(x, z) {
   }
   cityPut(m, 0, 0, 0, 0, false);
 }
+/* ---------- orla da Praia da Vila: calçadão de tijolo, ciclovia verde, palmeiras, quiosques e banhistas ---------- */
+function cityVilaOrla() {
+  const Z0 = -1560, Z1 = -1812, cam = CITY.ch.ms;
+  /* faixa ao longo da costa: d = COAST(z) - x (quanto maior d, mais perto das casas) */
+  const strip = (off, w, col, za, zb) => {
+    const pts = []; for (let z = za; z >= zb - 0.01; z -= 7) pts.push([COAST(z) - off, z]);
+    const m = new Mesh(); m.ribbon(pts, w, col, 0.12, GEO.H, { mat: 11, step: 6, flat: 1 });
+    const zm = (za + zb) * 0.5; cam(COAST(zm) - off, zm).add(m, 0, 0, 0, 0, 1);
+  };
+  for (const [za, zb] of [[Z0, -1600], [-1600, Z1]]) {
+    strip(75, 5.2, [0.62, 0.36, 0.26], za, zb);      /* calçadão de tijolo */
+    strip(69.5, 2.6, [0.16, 0.38, 0.20], za, zb);    /* ciclovia verde */
+    strip(71.25, 0.35, [0.78, 0.76, 0.70], za, zb);  /* guia entre a ciclovia e o calçadão */
+  }
+  /* palmeiras da orla, do lado da praia */
+  for (let i = 0, z = Z0 - 7; z >= Z1 + 8; z -= 14.5, i++) {
+    const x = COAST(z) - 65.5 - (i % 2) * 0.8, y = GEO.H(x, z);
+    if (y > 0.5 && !onRoad(x, z, 0.5)) cityPalm(x, z);
+  }
+  /* postes de luz do calçadão */
+  for (let z = Z0 - 12; z >= Z1 + 6; z -= 42) {
+    const x = COAST(z) - 79.6, y = GEO.H(x, z);
+    if (y < 0.5 || onRoad(x, z, 0.5)) continue;
+    const l = new Mesh(); l.add(PROTO.lamp, 0, 0, 0, 0, 1); cityPut(l, x, y, z, 0, true);
+    W.lamps.push([x + 1.4, y + 7.4, z]);
+  }
+  /* quiosques coloridos na areia */
+  const kz = [-1593, -1652, -1712, -1772];
+  for (let i = 0; i < kz.length; i++) {
+    const z = kz[i], x = COAST(z) - 55 - (i % 2) * 5, y = GEO.H(x, z);
+    if (y < 0.4) continue;
+    const k = new Mesh(); k.add(PROTO.kiosk[i % 3], 0, 0, 0, PI * 0.5, 1);
+    cityPut(k, x, y, z, 0, true);
+  }
+  /* placa da praia */
+  { const z = Z0 - 9, x = COAST(z) - 61, y = GEO.H(x, z), s = new Mesh();
+    citySignPost(s, 0, 0, 0, 0, 19, 5.2, 1.5); cityPut(s, x, y + 0.1, z, -PI * 0.5, true); }
+  /* guarda-sóis e espreguiçadeiras */
+  for (let i = 0; i < 12; i++) {
+    const z = -1586 - i * 19 - (i % 3) * 4, x = COAST(z) - (43 + (i % 3) * 7), y = GEO.H(x, z);
+    if (y < 0.35) continue;
+    const u = new Mesh(); u.add(PROTO.umb[(i * 2) % 6], 0, 0, 0, 0, 1);
+    u.box(-0.85, 0.12, -0.32, 0.85, 0.5, 0.32, i % 2 ? [0.92, 0.90, 0.84] : [0.80, 0.35, 0.30], { mat: 0 });
+    cityPut(u, x, y, z, (i * 0.7) % 2.4, true);
+  }
+  /* banhistas e pedestres */
+  for (let i = 0; i < 30; i++) {
+    const z = Z0 - 6 - i * 8.1 - (i % 4) * 2.2, walk = i % 3 === 0;
+    const d = walk ? 73 + (i % 3) * 1.3 : 28 + ((i * 37) % 26), x = COAST(z) - d, y = GEO.H(x, z);
+    if (y < 0.3) continue;
+    const p = new Mesh(); p.add(PROTO.person[(i * 5 + 3) % 14], 0, 0, 0, (i * 1.7) % TAU, 0.94 + (i % 3) * 0.04);
+    cityPut(p, x, y, z, 0, true);
+  }
+}
 /* ---------- entrada da cidade ---------- */
 function cityEntrada(x, z) {
   const e = nearestRoad(x, z, 160); if (!e) return;
@@ -5298,6 +5378,7 @@ function buildCityGeo() {
   if (P.hospital && !zimbaNear(P.hospital.x, P.hospital.z)) cityHospital(P.hospital.x, P.hospital.z);
   if (P.porto) cityPorto(P.porto.x, P.porto.z);
   if (P.praia_hotel) cityOrla(P.praia_hotel.x, P.praia_hotel.z);
+  cityVilaOrla();
   if (P.rodoviaria && !zimbaNear(P.rodoviaria.x, P.rodoviaria.z)) citySignOnly(P.rodoviaria.x, P.rodoviaria.z, 6, 5.0, 1.4, 12, true);
   if (P.mercado && !zimbaNear(P.mercado.x, P.mercado.z)) cityMercado(P.mercado.x, P.mercado.z);
   if (P.banco) cityBanco(P.banco.x, P.banco.z);
