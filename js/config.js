@@ -33,10 +33,10 @@ window.MARE_CONFIG = {
      Deixe "" (vazio) para exibir "Em breve" no cartão correspondente.
      Quando o canal/link existir, cole a URL completa (https://...). */
   links: {
-    demo: "demo/index.html?auto=1",  // página local da demo (auto=1 começa a baixar já; sem isso mostra a tela de início)
+    demo: "https://leandrodexterz.itch.io/mare-alta", // demo jogável publicada no itch.io (abre em nova aba)
     catarse: "",                     // ex.: https://www.catarse.me/marealta (página da campanha no Brasil)
     apoia: "",                       // ex.: https://apoia.se/marealta (apoio mensal)
-    itch: "",                        // ex.: https://seunome.itch.io/mare-alta (demo + versão completa)
+    itch: "https://leandrodexterz.itch.io/mare-alta", // página do projeto no itch.io (demo + versão completa)
     x: "",
     discord: "",
     email: "",                       // e-mail de contato (também usado para comprovantes e novidades)
