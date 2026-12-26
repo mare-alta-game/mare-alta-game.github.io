@@ -94,7 +94,7 @@ compartilhamento aparecer em WhatsApp, X e redes afins.
 - **Netlify**: arraste a pasta `site/` em *Deploys* ou configure
   *Publish directory* = `site`, sem comando de build.
 - **Cloudflare Pages**: *Build command* vazio e *Output directory* = `site`.
-  **Atenção:** o arquivo `demo/jogo.html` tem ~26,2 MiB e passa do limite de
+  **Atenção:** o arquivo `demo/jogo.html` tem ~26,9 MiB e passa do limite de
   25 MiB por arquivo do Cloudflare Pages. Para usar Cloudflare, divida/comprima
   o build da demo ou aponte `links.demo` para o itch.io.
 - **Qualquer hospedagem estática**: copie `site/` inteira.
@@ -192,4 +192,4 @@ permite só arquivos de `assets/` com query simples).
   `_src_v11/test_imbituba.html`) continua no repositório como referência. A demo
   não faz requisições de rede e roda offline. `demo/index.html` só cria o iframe
   do jogo depois do clique (ou direto com `?auto=1`) e referencia
-  `jogo.html?v=20261221d` para furar o cache do navegador ao trocar o build.
+  `jogo.html?v=20261226a` para furar o cache do navegador ao trocar o build.
